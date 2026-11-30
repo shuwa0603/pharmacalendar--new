@@ -1,8 +1,13 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "jp.pharmacalendar.twa",
-    "sha256_cert_fingerprints": ["22:85:3D:87:94:7B:84:2F:CD:00:21:1D:4D:5B:AA:E9:38:BC:89:3F:AD:FC:83:34:A1:11:C5:42:9D:AF:0A:07"]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "jp.pharmacalendar.app",
+      "sha256_cert_fingerprints": [
+        "06:73:43:2E:F6:F8:DA:89:75:66:D3:C0:3E:0E:DA:5D:6B:C1:62:7D:1B:00:AB:20:57:1C:C2:84:9F:EE:5A:12",
+        "11:93:6B:DA:8D:C7:1A:B1:22:39:92:36:7C:8A:EE:38:63:55:AE:82:34:60:32:6F:53:15:A1:A0:3C:EB:13:2B"
+      ]
+    }
   }
-}]
+]
