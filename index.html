@@ -702,7 +702,7 @@
     .detail-fav.on{color:var(--soon);border-color:var(--soon)}
     .detail-fav.on svg{fill:currentColor}
     html,body{overscroll-behavior-y:none}
-    .bnav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:calc(max(env(safe-area-inset-bottom,0px),10px) + 21px);z-index:60}
+    .bnav{position:fixed;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:calc(max(env(safe-area-inset-bottom,0px),10px) + 21px);z-index:60}
     .bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--sub);font-size:11px;min-height:56px;background:none;border:none;font-family:inherit;cursor:pointer}
     .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .bnav button.on{color:var(--g);font-weight:700}
@@ -896,7 +896,7 @@
 <div class="tabview" id="viewReserve" style="display:none"></div>
 <div class="tabview" id="viewMsg" style="display:none">
   <h2>メッセージ</h2>
-  <p>企業からの連絡や、運営からのお知らせが、ここに届きます。（準備中の画面です）</p>
+  
 </div>
 <div class="tabview" id="viewMy" style="display:none"></div>
 
@@ -908,7 +908,6 @@
   <button id="bt-home" class="on" onclick="showTab('home')"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>ホーム</span></button>
   <button id="bt-find" onclick="showTab(lastFind)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>検索</span></button>
   <button id="bt-res" onclick="showTab('res')"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-3.5-6 3.5z"/><path d="M9.5 9.5l2 2 3.5-3.5"/></svg><span>予約</span></button>
-  <button id="bt-dm" onclick="showTab('dm')"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>メッセージ</span></button>
   <button id="bt-my" onclick="showTab('my')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><span>マイページ</span></button>
 </nav>
 
@@ -1615,20 +1614,9 @@
   // 【要編集】企業紹介文。short=一覧カードの3行紹介 / detail=詳細ページの説明文（改行OK）。
   // 現在はすべて未記入（準備中）です。実際の紹介文が決まったら各企業の short / detail を書き換えてください。
   // 新しい企業を登録したらここにも1件追加します。
-  const COMPANY_INFO = {
-    'クスリのアオキ': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    'なの花薬局(株式会社メディカルシステムネットワーク)': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    'ウインファーマグループ': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    '株式会社うさぎ薬局': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    'パンダ薬局（株式会社ワイエム）': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    '株式会社akホールディングス': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    '株式会社アイリスファーマ': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    '株式会社南山堂': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    '徳永薬局株式会社': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' },
-    '(株)ファーマみらい【共創未来グループ】': { short: '（紹介文は準備中です）', detail: '（紹介文は準備中です）' }
-  };
+  const COMPANY_INFO = {};
   function getCompanyInfo(company) {
-    return COMPANY_INFO[company] || { short: '紹介文は準備中です。', detail: '紹介文は準備中です。' };
+    return COMPANY_INFO[company] || { short: '', detail: '' };
   }
 
   let currentView = 'calendar';
@@ -1666,7 +1654,7 @@
           const info = getCompanyInfo(c);
           return `<button class="company-card" onclick="showCompanyDetail('${encodeURIComponent(c)}')">
             <div class="cc-name"><span>${shortCompany(c)}</span></div>
-            <div class="cc-short">${info.short}</div>
+            ${info.short ? `<div class="cc-short">${info.short}</div>` : ''}
             <div class="cc-more">詳しく見る →</div>
           </button>`;
         }).join('')
@@ -1682,7 +1670,7 @@
     el.innerHTML = `
       <button class="cb-back" onclick="showCompanyList()">← 企業一覧に戻る</button>
       <div class="cd-name">${company}</div>
-      <div class="cd-detail">${info.detail}</div>
+      ${info.detail ? `<div class="cd-detail">${info.detail}</div>` : ''}
       <button class="cd-cta" onclick="goToCompanyEvents('${encodeURIComponent(company)}')">この企業の説明会に申し込む →</button>`;
     window.scrollTo(0, 0);
   }
@@ -2797,6 +2785,7 @@
         x.text = `${shortCompany(e.company)}　${d.getMonth() + 1}月${d.getDate()}日（${WEEKDAYS[d.getDay()]}）${e.format === 'online' ? 'オンライン' : (e.prefecture || '会場')}`;
         x.go = { event: e.id };
       }
+      if (!x.go.event && !x.go.company && x.go.guide === undefined && !x.go.url) return null;
       if (x.go.company && !allEvents.some(e => e.company === x.go.company && !e.isPast)) {
         // 正式名が少し違っても見つかるように、部分一致でさがす
         const hit = allEvents.find(e => !e.isPast && e.company.includes(x.go.company));
@@ -2813,7 +2802,7 @@
     else if (g.company) { goToCompanyEvents(encodeURIComponent(g.company)); showTab('cal'); }
     else if (g.guide !== undefined) openSub('guide', g.guide);
     else if (g.url) window.open(g.url, '_blank');
-    else alert('この告知の行き先は準備中です。');
+    
   }
   function bannerHTML() {
     const bs = bannerList();
@@ -3123,11 +3112,9 @@
       html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>設定</h2>
       <div class="mgrp">設定</div>
       ${r("openSub('profile')", 'プロフィール', '')}
-      ${r("openSub('notify')", '通知の設定', '')}
       <div class="mgrp">サポート</div>
       ${r("openSub('guides')", '就活ガイド', GUIDES.length + '本')}
       ${r("openSub('faq')", 'よくある質問', '')}
-      ${r("openSub('contact')", 'お問い合わせ', '')}
       ${r('openPrivacyModal()', 'プライバシーポリシー', '')}
       ${u ? `<div class="mgrp">アカウント</div>${r('handleLogout()', 'ログアウト', '')}${r('openWithdrawModal()', '退会', '', 'danger')}` : ''}`;
     } else if (kind === 'faq') {
@@ -3179,7 +3166,7 @@
     if (t === 'msg') { renderMsg(); PC_LS.set('pc_msg_seen', 1); document.getElementById('msgDot').style.display = 'none'; }
     const navOf = { home: 'bt-home', search: 'bt-find', cal: 'bt-find', co: 'bt-find', res: 'bt-res', dm: 'bt-dm', my: 'bt-my' };
     const active = navOf[t] || (t === 'sub' ? navOf[subBack] : null);
-    ['bt-home', 'bt-find', 'bt-res', 'bt-dm', 'bt-my'].forEach(b => document.getElementById(b).classList.toggle('on', b === active));
+    ['bt-home', 'bt-find', 'bt-res', 'bt-my'].forEach(b => document.getElementById(b).classList.toggle('on', b === active));
     window.scrollTo(0, 0);
   }
   function renderDM() {
@@ -3191,8 +3178,7 @@
   }
   function renderMsg() {
     document.getElementById('viewMsg').innerHTML = `<button class="subback" onclick="showTab(tabBack)">← もどる</button><h2>お知らせ</h2>
-      <div class="notice"><small>運営より</small><b>ファーマカレンダーへようこそ</b><p>気になる日付から、説明会をさがしてみてください。♡を押すと、お気に入りに残せます。</p></div>
-      <div class="notice"><small>運営より</small><b>企業からのメッセージ機能は準備中です</b><p>説明会を予約した企業からの連絡が、ここに届くようになる予定です。</p></div>`;
+      <div class="notice"><small>運営より</small><b>ファーマカレンダーへようこそ</b><p>気になる日付から、説明会をさがしてみてください。♡を押すと、お気に入りに残せます。</p></div>`;
   }
 
   // ---- マイページ（上書き） ----
@@ -3228,9 +3214,9 @@
   function lineBtnHTML(company) {
     const key = Object.keys(COMPANY_LINE).find(k => company.includes(k));
     // お試し版：URL未登録の会社も、お試しログイン中は見本のボタンを出す（押すと説明が出るだけ）
-    const demo = !key;
-    const href = key ? COMPANY_LINE[key] : '#';
-    const extra = key ? 'target="_blank" rel="noopener"' : `onclick="event.preventDefault();alert('公式LINEの友だち追加は準備中です。\\nもうしばらくお待ちください。')"`;
+    if (!key) return '';
+    const href = COMPANY_LINE[key];
+    const extra = 'target="_blank" rel="noopener"';
     return `<a class="line-add" href="${href}" ${extra}><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.8 6.9 2.8 11c0 3.7 3.2 6.8 7.6 7.4.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.4c1.4-1.5 2-3 2-4.6 0-4.1-4-7.5-9.2-7.5z"/></svg>LINEで友だち追加</a>`;
   }
   // 詳細画面・企業ページの上に出す写真（なければロゴ）
