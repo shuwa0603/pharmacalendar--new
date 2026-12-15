@@ -621,7 +621,7 @@
     .bn-dots i.on{background:var(--g)}
     .hv-hello{padding:10px 16px 0;font-size:14px;color:var(--sub)}
     .hv-hello b{color:var(--ink);font-size:16px}
-    .hv-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 16px 0;border:1px solid var(--line)}
+    .hv-stats{display:grid;grid-template-columns:repeat(2,1fr);margin:12px 16px 0;border:1px solid var(--line)}
     .hv-stats button{padding:10px 4px;background:none;border:none;border-right:1px solid var(--line);font-family:inherit;cursor:pointer;text-align:center;color:var(--ink)}
     .hv-stats button:last-child{border-right:none}
     .hv-stats b{display:block;font-size:20px;color:var(--g);font-variant-numeric:tabular-nums}
@@ -2997,7 +2997,6 @@
       ${section('新着の説明会', '', newest, '')}
       ${section('オンラインで参加できる', '家から参加OK', online, "openSub('list','online')")}
       ${guideRow()}
-      ${section('最近見た説明会', '', hist, "openSub('hist')")}
       ${up.length ? '' : '<p style="padding:20px 16px;color:var(--sub)">説明会を読み込んでいます…</p>'}`;
   }
 
@@ -3193,17 +3192,15 @@
     const resN = u ? allEvents.filter(e => appliedEventIds.has(e.id) && !e.isPast).length : 0;
     const r = (fn, label, extra, cls) => `<button class="row ${cls || ''}" onclick="${fn}"><span>${label}</span>${extra ? `<small>${extra}</small>` : ''}<span>›</span></button>`;
     el.innerHTML = `<div class="prof"><div class="av">${esc((name || '?')[0])}</div><div><b>${esc(name)}${u ? ' さん' : ''}</b><span>${u ? esc(md.university || '') : 'ログインすると予約ができます'}</span>
-        ${u ? `<div class="meter"><i style="width:${pct}%"></i></div><span>プロフィール ${pct}% 入力済み</span>` : ''}</div></div>
+</div></div>
       ${u ? '' : `<button class="bigbtn" onclick="openModal('login')">ログイン</button><p style="text-align:center;margin:10px 0 0"><a href="#" onclick="openModal('signup');return false" style="color:var(--g)">はじめての方は新規登録</a></p>`}
       <div class="hv-stats">
         <button onclick="showTab('res')"><b>${resN}</b><span>予約中</span></button>
         <button onclick="openSub('fav')"><b>${favIds().filter(id => eventsById[id]).length}</b><span>お気に入り</span></button>
-        <button onclick="openSub('hist')"><b>${histIds().filter(id => eventsById[id]).length}</b><span>見た説明会</span></button>
       </div>
       <div class="mgrp">説明会</div>
       ${r("showTab('res')", '予約した説明会', resN ? resN + '件' : '')}
       ${r("openSub('fav')", 'お気に入り', favIds().filter(id => eventsById[id]).length + '件')}
-      ${r("openSub('hist')", '最近見た説明会', histIds().filter(id => eventsById[id]).length + '件')}
       <div class="mgrp">設定</div>
       ${r("openSub('settings')", '設定・サポート', '')}`;
   }
@@ -3243,7 +3240,7 @@
       const nOpen = evs.filter(e => !e.deadline || new Date(e.deadline) >= new Date()).length;
       return `<button class="co-card" onclick="showCompanyDetail('${encodeURIComponent(c)}')">
         <div class="co-lg">${logoHTML(c, (allEvents.find(e => e.company === c) || {}).category)}</div>
-        <div class="co-tx"><b>${esc(shortCompany(c))}</b><span>${esc(cats)}</span><small>${nOpen ? '申込受付中の説明会 ' + nOpen + '件' : '受付中の説明会はありません'}</small></div>
+        <div class="co-tx"><b>${esc(shortCompany(c))}</b><span>${esc(cats)}</span>${nOpen ? '<small>申込受付中の説明会 ' + nOpen + '件</small>' : ''}</div>
       </button>`;
     }).join('') + '</div>' : '<div class="panel-empty" style="padding:8px 4px">掲載企業がありません。</div>';
   };
