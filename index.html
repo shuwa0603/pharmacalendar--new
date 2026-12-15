@@ -3191,7 +3191,7 @@
     const pct = u ? Math.round(filled / 4 * 100) : 0;
     const resN = u ? allEvents.filter(e => appliedEventIds.has(e.id) && !e.isPast).length : 0;
     const r = (fn, label, extra, cls) => `<button class="row ${cls || ''}" onclick="${fn}"><span>${label}</span>${extra ? `<small>${extra}</small>` : ''}<span>›</span></button>`;
-    el.innerHTML = `<div class="prof"><div class="av">${esc((name || '?')[0])}</div><div><b>${esc(name)}${u ? ' さん' : ''}</b><span>${u ? esc(md.university || '') : 'ログインすると予約ができます'}</span>
+    el.innerHTML = `<div class="prof"><div><b>${esc(name)}${u ? ' さん' : ''}</b><span>${u ? esc(md.university || '') : 'ログインすると予約ができます'}</span>
 </div></div>
       ${u ? '' : `<button class="bigbtn" onclick="openModal('login')">ログイン</button><p style="text-align:center;margin:10px 0 0"><a href="#" onclick="openModal('signup');return false" style="color:var(--g)">はじめての方は新規登録</a></p>`}
       <div class="hv-stats">
