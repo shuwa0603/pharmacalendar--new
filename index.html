@@ -430,7 +430,7 @@
 
     .detail-desc{
       background:var(--paper);border:1px solid var(--line);border-radius:12px;
-      padding:14px 16px;font-size:13px;line-height:1.4;color:var(--ink);
+      padding:14px 16px;font-size:13px;line-height:1.8;color:var(--ink);
       margin-bottom:20px;white-space:pre-wrap;
     }
     .detail-no-desc{color:var(--ink-soft);font-size:13px;margin-bottom:20px}
@@ -502,7 +502,313 @@
     #doneModal .modal{text-align:center}
     #doneModal h2{margin-bottom:8px}
     #doneModal .done-sub{font-size:13px;color:var(--ink-soft);margin-bottom:20px}
-  </style>
+    /* =========================================================
+       お試し版：新デザイン（見本バージョン11）の上書き
+       ========================================================= */
+    :root{--g:#1A5741;--pine:#10382C;--ink:#1B2A24;--sub:#5F6360;--line:#D9DCD8;--soon:#B5541C;--drug:#1E5FA8;--paper:#FFFFFF;--ink-soft:#5F6360}
+    body{background:#fff;font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;font-size:15px;padding-bottom:72px}
+    header{background:#fff!important;border-bottom:1px solid var(--line)!important;backdrop-filter:none!important;box-shadow:none!important}
+    .header-inner{max-width:560px!important;padding:12px 16px!important}
+    .logo-mark,.logo-text span{display:none!important}
+    .logo-text b{font-size:19px!important;color:var(--pine)!important}
+    .header-actions .btn{background:none!important;border:none!important;color:var(--g)!important;text-decoration:underline;box-shadow:none!important;padding:4px 6px!important;font-size:14px!important}
+    .hero,.view-switch{display:none!important}
+    .cal-wrap{max-width:560px;margin:0 auto;padding:0}
+    .cal-card{background:#fff!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+    .cal-head{padding:14px 16px 8px!important}
+    .cal-title .mo{font-size:20px;font-weight:700;color:var(--pine)}
+    .cal-nav button{border-radius:0!important;border:1px solid var(--line)!important;background:#fff!important;width:40px;height:36px}
+    .company-filter,.my-filter{padding:0 16px 8px!important}
+    .company-filter select{border-radius:0!important;border:1px solid var(--line)!important;background:#fff!important}
+    .filter-btn{border-radius:0!important}
+    .fmt-filter{display:flex;gap:8px;padding:0 16px 10px}
+    .fmt-filter button{border:1px solid var(--line);background:#fff;padding:6px 12px;font-size:13px;min-height:36px;font-family:inherit;cursor:pointer;color:var(--ink)}
+    .fmt-filter button.on{background:var(--g);border-color:var(--g);color:#fff}
+    .grid{margin:0 16px!important;border-top:1px solid var(--line)!important;border-left:1px solid var(--line)!important;border-radius:0!important;gap:0!important;background:#fff!important}
+    .dow{color:var(--sub)!important;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;padding:4px 0!important}
+    .cell{min-height:52px!important;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:#fff!important;align-items:center!important;padding:3px 2px!important;font-family:inherit}
+    .cell .d{color:var(--ink)!important;background:none!important;font-size:14px!important;width:auto!important;height:auto!important}
+    .cell.sun .d,.cell.sat .d{color:var(--ink)!important}
+    .cell.is-other .d{color:#C9CCC8!important}
+    .cell.has-ev .d{font-weight:700}
+    .cell.is-today{box-shadow:inset 0 0 0 2px var(--soon)}
+    .cell.is-selected{background:var(--g)!important}
+    .cell.is-selected .d,.cell.is-selected .evcount{color:#fff!important}
+    .evcount{display:block;font-size:11px;color:var(--g);line-height:1.2}
+    .panel{background:#fff!important;border:none!important;border-radius:0!important;padding:14px 0 0!important;margin:0!important}
+    .panel-date{font-size:15px!important;font-weight:700!important;color:var(--ink)!important;border-top:1px solid var(--line);padding:14px 16px 4px;margin:0!important;display:flex;justify-content:space-between}
+    .panel-date .soon{color:var(--soon);font-weight:400;font-size:13px}
+    .panel-group-date{font-size:15px!important;font-weight:700!important;color:var(--ink)!important;border-top:1px solid var(--line);padding:14px 16px 4px;margin:0!important}
+    .panel-empty{padding:16px;border-top:1px solid var(--line)}
+    .ev{display:grid!important;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:start;background:#fff!important;border:none!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:10px 16px!important;cursor:pointer}
+    .ev-bar{display:none!important}
+    .ev .tm{font-size:14px;font-variant-numeric:tabular-nums}
+    .ev .tm small{display:block;color:var(--sub);font-size:12px}
+    .ev-body b{font-size:15px!important}
+    .ev-body .et{font-size:14px!important;white-space:normal!important}
+    .tg{font-size:12px;color:var(--sub);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+    .tg i{font-style:normal;border:1px solid var(--line);padding:0 5px;color:var(--sub)}
+    .tg i.k-drug{color:var(--drug);border-color:var(--drug)}
+    .tg i.k-pharmacy{color:var(--g);border-color:var(--g)}
+    .tg i.k-pharma{color:#9b2f22;border-color:#9b2f22}
+    .ev-cta{border-radius:0!important;background:var(--g)!important;font-size:12px!important;padding:6px 10px!important;align-self:center}
+    .ev-state{border-radius:0!important;align-self:center}
+    /* 企業 */
+    .company-browser{background:#fff!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+    .cb-head{font-size:17px!important;font-weight:700!important;color:var(--pine)!important;padding:16px 16px 10px!important;margin:0!important}
+    .company-card{display:flex!important;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:#fff!important;border:none!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:12px 16px!important;font-family:inherit;cursor:pointer}
+    .company-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto}
+    .company-card .cc-more{grid-column:2;grid-row:1 / 3;align-self:center}
+    .company-card .cc-name{font-weight:700;font-size:15px;color:var(--ink)}
+    .company-card .cc-short{font-size:13px;color:var(--sub)}
+    .company-card .cc-more{color:var(--g)!important;text-decoration:underline;font-size:14px;white-space:nowrap}
+    .cb-back{background:none!important;border:none!important;color:var(--g)!important;text-decoration:underline;padding:12px 16px!important;font-size:14px;cursor:pointer}
+    .cd-name{font-size:18px!important;font-weight:700;padding:4px 16px 8px}
+    .cd-detail{padding:12px 16px;border-top:1px solid var(--line);font-size:14px;white-space:pre-wrap}
+    .cd-cta{display:block;width:calc(100% - 32px);margin:8px 16px 16px;background:var(--g)!important;color:#fff!important;border:none;border-radius:0!important;padding:13px!important;font-size:16px;font-weight:700;cursor:pointer}
+    /* モーダル（詳細など）も角を立てて白に */
+    .modal{border-radius:0!important}
+    .detail-btn,.btn-primary{border-radius:0!important}
+    .detail-btn.apply,.btn-primary{background:var(--g)!important}
+    .category-badge{border-radius:0!important;background:#fff!important;border:1px solid currentColor}
+    /* 新しいタブの画面 */
+    .tabview{max-width:560px;margin:0 auto;padding:20px 16px}
+    .tabview h2{font-size:17px;margin:0 0 8px;color:var(--pine)}
+    .tabview p{color:var(--sub);font-size:14px;margin:0 0 14px}
+    .tabview .bigbtn{width:100%;background:var(--g);color:#fff;border:none;padding:13px;font-size:16px;font-weight:700;min-height:48px;font-family:inherit;cursor:pointer}
+    .tabview .row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:none;border-right:none;border-bottom:none;font-family:inherit;font-size:15px;color:var(--ink);text-align:left}
+    .tabview .row:last-child{border-bottom:1px solid var(--line)}
+    .tabview .row span:last-child{color:var(--g)}
+    .tabview .row.danger{color:#B3261E}
+    .tabview .ev{padding-left:0!important;padding-right:0!important}
+    .tabview .panel-group-date{padding-left:0;padding-right:0}
+    footer{max-width:560px;margin:24px auto 0!important;background:#fff!important;border-top:1px solid var(--line)!important;padding:14px 16px 32px!important;display:block!important;font-size:13px;color:var(--sub)!important;text-align:left!important}
+    footer p{margin:0 0 10px}
+    footer a{color:var(--g)!important;text-decoration:underline}
+    /* ===== お試し版：機能追加（ホーム・検索・お気に入りなど） ===== */
+    #navRight,#myFilter{display:none!important}
+    .header-inner{display:flex!important;align-items:center;gap:4px}
+    .header-inner .logo{margin-right:auto}
+    .hdr-icons{display:flex;gap:2px}
+    .hdr-icons button{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:none;color:var(--pine);cursor:pointer}
+    .hdr-icons svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .hdr-icons .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--soon);border-radius:50%;display:none}
+    .homeview{max-width:560px;margin:0 auto;padding:0 0 8px}
+    .hv-search{display:flex;align-items:center;gap:8px;margin:14px 16px 4px;border:1px solid var(--line);padding:10px 12px;color:var(--sub);font-size:14px;cursor:pointer}
+    .hv-search svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+    .bn-wrap{margin:12px 0 0}
+    .bn{display:flex;gap:10px;padding:0 5%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .bn::-webkit-scrollbar{display:none}
+    .bn-item{flex:none;width:90%;aspect-ratio:2.4 / 1;margin:0;scroll-snap-align:center;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;box-sizing:border-box;
+      background:repeating-linear-gradient(135deg,var(--c1) 0 7px,var(--c2) 7px 14px)}
+    .bn-item::before{content:"";position:absolute;width:46%;height:90%;left:-12%;bottom:-38%;background:var(--c3);border-radius:50%}
+    .bn-item::after{content:"";position:absolute;width:40%;height:80%;right:-10%;top:-34%;background:var(--c3);border-radius:50%}
+    .bn-panel{position:absolute;inset:13% 12%;background:#fff;border-radius:46% 54% 50% 50% / 22% 18% 26% 22%;box-shadow:0 0 0 3px var(--c3);z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 10px;color:#1B2A24}
+    .bn-panel small{font-size:10.5px;letter-spacing:.08em;color:#3c4a44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .bn-panel small em{font-style:normal;font-weight:700;color:var(--c1);border:1.5px solid var(--c1);border-radius:3px;padding:0 4px;margin-right:6px;letter-spacing:.04em}
+    .bn-panel b{font-size:clamp(14px,4.3vw,19px);line-height:1.3;margin-top:3px;font-weight:900;letter-spacing:.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .bn-panel b span{color:var(--c1)}
+    .bn-panel i{font-style:normal;font-size:11px;color:var(--c1);font-weight:700;margin-top:3px}
+    .bn-deco{position:absolute;z-index:0;width:13%;height:auto}
+    .bn-deco.tl{left:1%;top:2%}
+    .bn-deco.br{right:2%;bottom:3%;width:9%}
+    .bn-deco.tr{right:2%;top:2%;width:11%}
+    .bn-deco.bl{left:2%;bottom:2%;width:11%}
+    .bn-item.img{background:#eee center/cover no-repeat}
+    .bn-item.img::before,.bn-item.img::after{display:none}
+    .bn-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+    .bn-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+    .bn-dots i.on{background:var(--g)}
+    .hv-hello{padding:10px 16px 0;font-size:14px;color:var(--sub)}
+    .hv-hello b{color:var(--ink);font-size:16px}
+    .hv-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 16px 0;border:1px solid var(--line)}
+    .hv-stats button{padding:10px 4px;background:none;border:none;border-right:1px solid var(--line);font-family:inherit;cursor:pointer;text-align:center;color:var(--ink)}
+    .hv-stats button:last-child{border-right:none}
+    .hv-stats b{display:block;font-size:20px;color:var(--g);font-variant-numeric:tabular-nums}
+    .hv-stats span{font-size:12px;color:var(--sub)}
+    .hv-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:14px 16px 0}
+    .hv-quick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;background:none;border:none;font-family:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+    .hv-quick i{width:52px;height:52px;border:none;border-radius:16px;background:#EAF3EE;display:flex;align-items:center;justify-content:center;color:var(--g)}
+    .hv-quick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .sec{margin-top:22px}
+    .sec-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px 8px;border-top:1px solid var(--line);padding-top:14px}
+    .sec-h b{font-size:16px;color:var(--ink)}
+    .sec-h small{font-size:12px;color:var(--sub);font-weight:400;margin-left:6px}
+    .sec-h a{font-size:13px;color:var(--g);text-decoration:underline;cursor:pointer}
+    .hs{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scroll-padding-left:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+    .hs::-webkit-scrollbar{display:none}
+    .card{flex:none;width:168px;scroll-snap-align:start;cursor:pointer;position:relative;background:#fff}
+    .card .lg{height:96px;border:1px solid #E4E7E3;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;padding:8px}
+    .card .lg img{max-width:100%;max-height:100%;object-fit:contain}
+    .card .lg img.fill{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+    .card .lg .ph{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+    .card .lg .ph i{font-style:normal;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
+    .card .lg .ph span{font-size:13px;font-weight:700;line-height:1.3;color:var(--ink)}
+    .card .ct{font-size:14px;font-weight:700;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px;color:var(--ink)}
+    .card .cm{font-size:12px;color:#8A8F8C;margin-top:3px;line-height:1.5}
+    .card .dl{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--soon);background:#FBEDE4;border-radius:99px;padding:2px 10px}
+    .card .dl.calm{color:var(--g);background:#E6F0EA}
+    .card .fav{top:4px;right:4px;background:rgba(255,255,255,.9);border-radius:50%}
+    .fav{position:absolute;top:6px;right:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;color:var(--sub)}
+    .fav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+    .fav.on{color:var(--soon)}
+    .fav.on svg{fill:currentColor}
+    .gd-list{padding:0 16px}
+    .gd{cursor:pointer;margin-bottom:16px}
+    .gd-box{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;padding:16px 14px 16px 18px;min-height:96px}
+    .gd-box b{font-size:17px;line-height:1.45;font-weight:900;color:#1B2A24}
+    .gd-box svg{width:84px;height:70px;flex:none}
+    .gd p{margin:8px 2px 0;font-size:13px;color:var(--sub)}
+    .guide{flex:none;width:200px;border:1px solid var(--line);padding:12px;cursor:pointer;scroll-snap-align:start}
+    .guide small{font-size:11px;color:var(--g);border:1px solid var(--g);padding:0 5px}
+    .guide b{display:block;font-size:14px;line-height:1.45;margin-top:6px}
+    .guide p{font-size:12px;color:var(--sub);margin:4px 0 0}
+    .coc{flex:none;width:150px;border:1px solid var(--line);padding:10px;cursor:pointer;scroll-snap-align:start}
+    .coc b{display:block;font-size:14px;line-height:1.4;min-height:40px}
+    .coc span{font-size:12px;color:var(--sub)}
+    .sbox{display:flex;align-items:center;gap:8px;border:1px solid var(--g);padding:0 10px;margin-bottom:12px}
+    .sbox svg{width:18px;height:18px;fill:none;stroke:var(--sub);stroke-width:1.8;flex:none}
+    .sbox input{flex:1;border:none;outline:none;background:transparent;-webkit-appearance:none;appearance:none;padding:11px 0;font-size:16px;font-family:inherit;min-width:0}
+    .kw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+    .kw button{border:1px solid var(--line);background:#fff;padding:5px 10px;font-size:13px;font-family:inherit;cursor:pointer;color:var(--ink)}
+    .lbl{font-size:13px;font-weight:700;color:var(--sub);margin:4px 0 6px}
+    .subback{background:none;border:none;color:var(--g);text-decoration:underline;font-size:14px;padding:0 0 10px;cursor:pointer;font-family:inherit}
+    .tabview .ev{padding-left:0!important;padding-right:0!important;grid-template-columns:52px minmax(0,1fr) auto}
+    .prof{display:flex;align-items:center;gap:12px;padding:4px 0 14px}
+    .prof .av{width:52px;height:52px;border:1px solid var(--g);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none}
+    .prof b{display:block;font-size:16px}
+    .prof span{font-size:13px;color:var(--sub)}
+    .meter{height:6px;background:#EEF0ED;margin:6px 0 2px}
+    .meter i{display:block;height:100%;background:var(--g)}
+    .mgrp{font-size:12px;color:var(--sub);margin:18px 0 0;font-weight:700}
+    .row small{color:var(--sub);font-size:13px;margin-left:auto;margin-right:8px}
+    .tog{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+    .tog input{width:44px;height:24px;accent-color:var(--g)}
+    .faq details{border-top:1px solid var(--line);padding:12px 0}
+    .faq details:last-child{border-bottom:1px solid var(--line)}
+    .faq summary{font-weight:700;cursor:pointer;font-size:15px}
+    .faq details p{margin:8px 0 0;color:var(--ink);font-size:14px}
+    .art h3{font-size:18px;color:var(--ink);margin:4px 0 10px;line-height:1.45}
+    .art h4{font-size:15px;margin:16px 0 4px;color:var(--pine)}
+    .art p{color:var(--ink)!important;font-size:15px;line-height:1.8}
+    .note{font-size:12px;color:var(--sub);border:1px solid var(--line);padding:8px 10px;margin:12px 0}
+    .notice{border-top:1px solid var(--line);padding:12px 0}
+    .notice:last-child{border-bottom:1px solid var(--line)}
+    .notice small{color:var(--sub);font-size:12px}
+    .notice b{display:block;font-size:15px;margin:2px 0}
+    .notice p{margin:0!important;font-size:14px}
+    .detail-fav{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;padding:6px 12px;font-size:13px;font-family:inherit;cursor:pointer;margin-bottom:12px;color:var(--ink)}
+    .detail-fav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+    .detail-fav.on{color:var(--soon);border-color:var(--soon)}
+    .detail-fav.on svg{fill:currentColor}
+    .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:60}
+    .bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--sub);font-size:11px;min-height:56px;background:none;border:none;font-family:inherit;cursor:pointer}
+    .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .bnav button.on{color:var(--g);font-weight:700}
+      .card .lg.photo{padding:0;position:relative;border:none;background:#EEF0ED}
+    .card .lg.photo>img{width:100%;height:100%;object-fit:cover;display:block}
+    .card .lg:not(.photo) .lgchip{display:contents}
+    .card .lg.photo .lgchip{position:absolute;left:6px;bottom:6px;height:30px;max-width:70%;background:#fff;border-radius:8px;padding:3px 7px;display:flex;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+    .card .lg.photo .lgchip img{height:24px;width:auto;max-width:100%;object-fit:contain}
+    .card .lg.photo .lgchip .ph{flex-direction:row;gap:5px}.card .lg.photo .lgchip .ph i{width:20px;height:20px;font-size:11px}.card .lg.photo .lgchip .ph span{font-size:11px}
+    .pchero{position:relative;height:180px;border-radius:12px;overflow:hidden;background:#EEF0ED;margin:0 0 14px}
+    .pchero>img{width:100%;height:100%;object-fit:cover;display:block}
+    .pchero .lgchip{position:absolute;left:10px;bottom:10px;height:40px;max-width:70%;background:#fff;border-radius:10px;padding:5px 10px;display:flex;align-items:center;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+    .pchero .lgchip img{height:30px;width:auto;max-width:100%;object-fit:contain}
+    .pchero .lgchip .ph{flex-direction:row;gap:6px}.pchero .lgchip .ph i{width:26px;height:26px;font-size:13px}.pchero .lgchip .ph span{font-size:13px}
+    .pchero .ph{display:flex;flex-direction:column;align-items:center;gap:8px}.pchero .ph i{font-style:normal;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}.pchero.nophoto .ph i{width:56px;height:56px;font-size:24px}.pchero.nophoto .ph span{font-size:16px;font-weight:700;color:var(--ink)}
+    .pchero.nophoto{height:120px;background:#F4F6F3;border:1px solid #E4E7E3;display:flex;align-items:center;justify-content:center}
+    .pchero.nophoto .lgchip{position:static;height:auto;max-width:80%;box-shadow:none;background:none}
+    .pchero.nophoto .lgchip img{height:64px}
+    #detailModal .modal-close{z-index:2;background:#fff;border-radius:50%;width:34px;height:34px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+    #companyDetailView .pchero{margin-top:8px}
+    #bt-dm{position:relative}
+    .dm-badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#E5484D;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}
+    .dm-list{display:flex;flex-direction:column}
+    .dm-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--line);background:none;border-left:none;border-right:none;border-top:none;text-align:left;font-family:inherit;cursor:pointer;width:100%}
+    .dm-av{width:48px;height:48px;border-radius:12px;border:1px solid #E3EAE6;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px;box-sizing:border-box}
+    .dm-av img{max-width:100%;max-height:100%;object-fit:contain}.dm-av img.fill{width:100%;height:100%;object-fit:cover}
+    .dm-av .ph span{display:none}.dm-av .ph i{width:34px;height:34px;border-radius:50%;color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .dm-row b{display:block;font-size:14px;color:var(--ink,#1A2A22);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .dm-row p{margin:3px 0 0;font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .dm-row.unread p{color:#1A2A22;font-weight:600}
+    .dm-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:11px;color:var(--sub)}
+    .dm-dot{width:10px;height:10px;border-radius:50%;background:#E5484D}
+    .dm-sample{font-size:11.5px;color:#B45309;background:#FFF7E6;border-radius:8px;padding:6px 10px;margin:0 0 8px}
+    .dm-head{display:flex;align-items:center;gap:10px;padding:4px 0 10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+    .dm-head .dm-av{width:36px;height:36px;border-radius:10px}.dm-head b{font-size:15px}
+    .dm-back{background:none;border:none;font-size:22px;color:var(--g);padding:0 6px 0 0;cursor:pointer}
+    .dm-day{text-align:center;font-size:11px;color:var(--sub);margin:12px 0 6px}
+    .dm-msg{display:flex;margin:6px 0}.dm-msg.me{justify-content:flex-end}
+    .dm-bub{max-width:78%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;background:#F1F4F2;color:#1A2A22;border-top-left-radius:4px}
+    .dm-msg.me .dm-bub{background:var(--g,#1A5741);color:#fff;border-top-left-radius:16px;border-top-right-radius:4px}
+    .dm-time{font-size:10px;color:var(--sub);align-self:flex-end;margin:0 6px}
+    .dm-ev{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #DDE5E0;font-size:12px;color:#1A2A22}
+    .dm-input{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:#fff;padding:10px 0 6px;margin-top:10px}
+    .dm-input input{flex:1;border:1px solid #DDE5E0;border-radius:999px;padding:10px 14px;font-size:16px;font-family:inherit;background:#fff}
+    .dm-input button{border:none;border-radius:999px;background:var(--g,#1A5741);color:#fff;padding:0 16px;font-weight:700;font-family:inherit}
+    .ev:has(.evph){row-gap:8px!important}
+    .ev:has(.evph) .tm{grid-column:1;grid-row:1 / 3}
+    .ev:has(.evph) .ev-body{grid-column:2 / 4;grid-row:2}
+    .ev:has(.evph) .evph{grid-column:2;grid-row:1;margin-bottom:0}
+    .ev:has(.evph)>.ev-cta,.ev:has(.evph)>.ev-state{grid-column:3;grid-row:1;align-self:center}
+    .ev .evph{display:block;width:100%;height:96px;border-radius:10px;overflow:hidden;margin-bottom:8px;background:#F3F6F4;position:relative}
+    .ev .evph img.ph-img{width:100%;height:100%;object-fit:cover;display:block}
+    .ev .evph.logo{display:flex;align-items:center;justify-content:center;padding:12px}
+    .ev .evph.logo img{max-width:70%;max-height:60px;object-fit:contain}
+    .ev .evph.logo img.fill{max-width:100%;max-height:72px}
+    .ev .evph .ph{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#1A3C30}
+    .ev .evph .ph i{width:36px;height:36px;border-radius:50%;color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:16px}
+    .co-list{display:flex;flex-direction:column;gap:10px;padding:12px 16px 16px}
+    .co-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid #E4E7E3;border-radius:14px;padding:14px;font-family:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .co-lg{flex:none;width:76px;height:56px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:8px}
+    .co-lg img{max-width:100%;max-height:100%;object-fit:contain}
+    .co-lg img.fill{width:100%;height:100%;object-fit:cover}
+    .co-lg .ph{display:flex;align-items:center;justify-content:center}.co-lg .ph i{font-style:normal;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}.co-lg .ph span{display:none}
+    .co-tx{min-width:0;display:flex;flex-direction:column;gap:3px}
+    .co-tx b{font-size:16px;color:var(--ink);line-height:1.35}
+    .co-tx span{font-size:13px;color:var(--sub)}
+    .co-tx small{font-size:12px;color:var(--g)}
+    #viewSearch .find-seg{margin:0 0 14px}
+    .panel-date .soon{display:none!important}
+    .company-filter select{-webkit-appearance:none!important;appearance:none!important;padding-right:44px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235F6360' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/18px!important}
+    .line-add{display:flex;align-items:center;justify-content:center;gap:8px;background:#06C755;color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;padding:12px 0;border-radius:10px;margin:10px 16px 0}
+    #detailLine .line-add{margin:0 0 12px}
+    .line-add svg{width:22px;height:22px;fill:#fff}
+    .sf-sec{margin-top:14px}
+    .sf-sec .lbl small{font-weight:400;margin-left:8px;font-size:12px}
+    .kw button.on{background:#EAF3EE;border-color:var(--g);color:var(--g);font-weight:700}
+    .sf-bar{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));display:flex;gap:8px;background:#fff;padding:12px 0;margin-top:16px;border-top:1px solid var(--line)}
+    .sf-clear{flex:none;padding:0 18px;border:1px solid var(--line);background:#fff;border-radius:10px;font-family:inherit;font-size:14px;color:var(--ink)}
+    .sf-go{flex:1;padding:13px 0;border:none;background:var(--g);color:#fff;border-radius:10px;font-family:inherit;font-size:15px;font-weight:700}
+    .sf-conds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+    .sf-conds span{background:#EAF3EE;color:var(--g);font-size:12px;padding:3px 10px;border-radius:999px}
+    .find-seg{display:flex;gap:4px;margin:12px 16px 4px;padding:4px;background:#F1F3F0;border-radius:12px}
+    .find-seg button{flex:1;white-space:nowrap;font-size:13px!important;border:none;background:none;padding:9px 0;font-size:14px;font-family:inherit;color:var(--sub);border-radius:9px;cursor:pointer}
+    .find-seg button.on{background:#fff;color:var(--g);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+    .dm-empty{text-align:center;padding:40px 24px}
+    .dm-empty svg{width:48px;height:48px;fill:none;stroke:var(--g);stroke-width:1.5;margin-bottom:12px}
+    .dm-empty b{display:block;font-size:16px;margin-bottom:8px}
+    .dm-empty p{color:var(--sub);font-size:13px;margin-bottom:20px}
+    #viewMy .hv-stats{margin:16px 0 4px;border-radius:12px}
+    button[onclick*="changeCalMonth"]{border-radius:10px!important}
+    .tg i{border-radius:6px!important}
+    /* 選んだ日：塗りつぶさず、うすい緑＋緑の枠 */
+    .cell.is-selected{background:#EAF3EE!important;box-shadow:inset 0 0 0 2px var(--g)}
+    .cell.is-selected .d{color:var(--g)!important;font-weight:800}
+    .cell.is-selected .evcount{color:var(--g)!important;font-weight:700}
+    .cell.is-today{box-shadow:inset 0 0 0 2px var(--soon);border-radius:8px!important}
+    .cell.is-selected{border-radius:8px!important}
+    /* 角を少し丸く */
+    .grid{border-radius:12px!important;overflow:hidden;border:1px solid var(--line)!important;border-top:1px solid var(--line)!important}
+    .ev-cta,.detail-btn,.cd-cta,.bigbtn,.btn,.subback,.cb-back{border-radius:10px!important}
+    .fmt-filter button,.filter-btn,.company-filter select,.kw button,.view-switch button{border-radius:999px!important}
+    .sbox,.hv-search,input,select,textarea{border-radius:10px!important}
+    .tg,.tag,.badge,.detail-fav,.dl{border-radius:6px!important}
+    .modal{border-radius:16px!important}
+    .ev .tg,.ev [class*="tag"]{border-radius:6px!important}
+    button[onclick*="changeMonth"],.nav-btn,.month-nav button{border-radius:10px!important}
+</style>
 </head>
 <body>
 
@@ -514,6 +820,11 @@
       </span>
       <span class="logo-text"><b>ファーマカレンダー</b><span>薬学生専用 就活カレンダー</span></span>
     </a>
+    <div class="hdr-icons">
+      <button id="hdrSearch" style="display:none" aria-label="条件でさがす" onclick="showTab('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+      <button id="hdrGear" aria-label="設定" onclick="openSub('settings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button aria-label="お知らせ" onclick="showTab('msg')"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i class="dot" id="msgDot"></i></button>
+    </div>
     <div class="header-actions" id="navRight">
       <button class="btn btn-ghost" onclick="openModal('login')">ログイン</button>
       <button class="btn btn-solid" onclick="openModal('signup')">新規登録</button>
@@ -532,6 +843,7 @@
 </section>
 
 <main class="cal-wrap">
+  <div class="find-seg"><button id="seg-cal" onclick="showTab('cal')">日程から探す</button><button id="seg-co" onclick="showTab('co')">企業一覧から探す</button></div>
   <div class="view-switch">
     <button id="viewCalBtn" class="active" onclick="setView('calendar')">📅 カレンダー</button>
     <button id="viewCompanyBtn" onclick="setView('company')">🏢 企業から探す</button>
@@ -550,6 +862,11 @@
       <select id="companyFilterSelect" onchange="setCompanyFilter(this.value)">
         <option value="">すべての企業</option>
       </select>
+    </div>
+
+    <div class="fmt-filter" id="fmtFilter">
+      <button class="on" onclick="setResFilter(false)">すべて</button>
+      <button onclick="setResFilter(true)">予約済み</button>
     </div>
 
     <div class="my-filter" id="myFilter">
@@ -571,10 +888,28 @@
   </div>
 </main>
 
+<!-- お試し版：下のタブで開く画面 -->
+<div class="homeview" id="viewHome" style="display:none"></div>
+<div class="tabview" id="viewSearch" style="display:none"></div>
+<div class="tabview" id="viewSub" style="display:none"></div>
+<div class="tabview" id="viewReserve" style="display:none"></div>
+<div class="tabview" id="viewMsg" style="display:none">
+  <h2>メッセージ</h2>
+  <p>企業からの連絡や、運営からのお知らせが、ここに届きます。（準備中の画面です）</p>
+</div>
+<div class="tabview" id="viewMy" style="display:none"></div>
+
 <footer>
-  <span>© 2026 薬局道具箱</span>
-  <a href="#" onclick="openPrivacyModal();return false">プライバシーポリシー</a>
+  <p>© 2026 薬局道具箱　<a href="#" onclick="openPrivacyModal();return false">プライバシーポリシー</a></p>
 </footer>
+
+<nav class="bnav" aria-label="メインメニュー">
+  <button id="bt-home" class="on" onclick="showTab('home')"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><span>ホーム</span></button>
+  <button id="bt-find" onclick="showTab(lastFind)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>検索</span></button>
+  <button id="bt-res" onclick="showTab('res')"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-3.5-6 3.5z"/><path d="M9.5 9.5l2 2 3.5-3.5"/></svg><span>予約</span></button>
+  <button id="bt-dm" onclick="showTab('dm')"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>メッセージ</span></button>
+  <button id="bt-my" onclick="showTab('my')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><span>マイページ</span></button>
+</nav>
 
 <!-- ログインモーダル -->
 <div class="modal-overlay modal-center" id="loginModal">
@@ -1119,6 +1454,7 @@
       </div>
     `;
     document.getElementById('myFilter').classList.add('visible');
+    if (typeof refreshTabs === 'function') setTimeout(refreshTabs, 0);
   }
 
   function toggleUserMenu(ev) {
@@ -1136,6 +1472,7 @@
     `;
     document.getElementById('myFilter').classList.remove('visible');
     if (showOnlyApplied) setMyFilter(false);
+    if (typeof refreshTabs === 'function') setTimeout(refreshTabs, 0);
   }
 
   // =============================================
@@ -1160,7 +1497,82 @@
   function getVisibleEvents() {
     let evs = showOnlyApplied ? allEvents.filter(e => appliedEventIds.has(e.id)) : allEvents;
     if (companyFilterValue) evs = evs.filter(e => e.company === companyFilterValue);
+    if (fmtFilterValue === 'online') evs = evs.filter(e => e.format === 'online');
+    else if (fmtFilterValue === 'offline') evs = evs.filter(e => e.format !== 'online');
     return evs;
+  }
+
+  // お試し版：形式（オンライン／会場）の絞り込み
+  let fmtFilterValue = '';
+  function setFmtFilter(v) {
+    fmtFilterValue = v;
+    const vals = ['', 'online', 'offline'];
+    document.querySelectorAll('#fmtFilter button').forEach((b, i) => b.classList.toggle('on', vals[i] === v));
+    renderList();
+  }
+
+  // 「すべて／予約済み」の切り替え（予約済みはログインが必要）
+  function setResFilter(mine) {
+    if (mine && !currentUser) { openModal('login'); return; }
+    showOnlyApplied = mine;
+    document.querySelectorAll('#fmtFilter button').forEach((b, i) => b.classList.toggle('on', i === (mine ? 1 : 0)));
+    renderList();
+  }
+
+  // お試し版：下の5タブ
+  let currentTab = 'cal';
+  function showTab(t) {
+    currentTab = t;
+    const main = document.querySelector('main.cal-wrap');
+    main.style.display = (t === 'cal' || t === 'co') ? '' : 'none';
+    if (t === 'cal') setView('calendar');
+    if (t === 'co') setView('company');
+    document.getElementById('viewReserve').style.display = t === 'res' ? '' : 'none';
+    document.getElementById('viewMsg').style.display = t === 'msg' ? '' : 'none';
+    document.getElementById('viewMy').style.display = t === 'my' ? '' : 'none';
+    if (t === 'res') renderReserveTab();
+    if (t === 'my') renderMyTab();
+    ['cal','co','res','msg','my'].forEach(x => {
+      const b = { cal:'bt-cal', co:'bt-co', res:'bt-res', msg:'bt-msg', my:'bt-my' }[x];
+      document.getElementById(b).classList.toggle('on', x === t);
+    });
+    window.scrollTo(0, 0);
+  }
+  function renderReserveTab() {
+    const el = document.getElementById('viewReserve');
+    if (!currentUser) {
+      el.innerHTML = `<h2>予約した説明会</h2><p>ログインすると、予約した説明会がここに日付順で並びます。</p><button class="bigbtn" onclick="openModal('login')">ログインする</button>`;
+      return;
+    }
+    const evs = allEvents.filter(e => appliedEventIds.has(e.id)).sort((a, b) => new Date(a.date) - new Date(b.date));
+    if (!evs.length) { el.innerHTML = `<h2>予約した説明会</h2><p>まだ予約した説明会はありません。</p>`; return; }
+    let html = '<h2>予約した説明会</h2>', last = '';
+    evs.forEach(e => {
+      const d = new Date(e.date), k = dateKey(d);
+      if (k !== last) { last = k; html += `<div class="panel-group-date">${d.getMonth()+1}月${d.getDate()}日（${WEEKDAYS[d.getDay()]}）</div>`; }
+      html += renderPanelCard(e);
+    });
+    el.innerHTML = html;
+  }
+  function renderMyTab() {
+    const el = document.getElementById('viewMy');
+    if (!currentUser) {
+      el.innerHTML = `<h2>マイページ</h2>
+        <button class="row" onclick="openModal('login')"><span>ログイン</span><span>›</span></button>
+        <button class="row" onclick="openModal('signup')"><span>新規登録</span><span>›</span></button>
+        <button class="row" onclick="openPrivacyModal()"><span>プライバシーポリシー</span><span>›</span></button>`;
+      return;
+    }
+    const name = currentUser.user_metadata?.name || currentUser.email;
+    el.innerHTML = `<h2>マイページ</h2><p>${name} さん</p>
+      <button class="row" onclick="openEditProfileModal()"><span>アカウント情報を変更</span><span>›</span></button>
+      <button class="row" onclick="openPrivacyModal()"><span>プライバシーポリシー</span><span>›</span></button>
+      <button class="row" onclick="handleLogout()"><span>ログアウト</span><span>›</span></button>
+      <button class="row danger" onclick="openWithdrawModal()"><span>退会</span><span>›</span></button>`;
+  }
+  function refreshTabs() {
+    if (currentTab === 'res') renderReserveTab();
+    if (currentTab === 'my') renderMyTab();
   }
 
   // 企業名フィルター
@@ -1227,6 +1639,11 @@
     document.getElementById('viewCalBtn').classList.toggle('active', isCal);
     document.getElementById('viewCompanyBtn').classList.toggle('active', !isCal);
     if (!isCal) showCompanyList();
+    if (document.getElementById('bt-cal')) {
+      currentTab = isCal ? 'cal' : 'co';
+      document.getElementById('bt-cal').classList.toggle('on', isCal);
+      document.getElementById('bt-co').classList.toggle('on', !isCal);
+    }
   }
 
   // 掲載企業を五十音順で
@@ -1265,8 +1682,8 @@
       <button class="cb-back" onclick="showCompanyList()">← 企業一覧に戻る</button>
       <div class="cd-name">${company}</div>
       <div class="cd-detail">${info.detail}</div>
-      <button class="cd-cta" onclick="goToCompanyEvents('${encodeURIComponent(company)}')">この企業の説明会を予約する →</button>`;
-    document.getElementById('companyBrowser').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      <button class="cd-cta" onclick="goToCompanyEvents('${encodeURIComponent(company)}')">この企業の説明会に申し込む →</button>`;
+    window.scrollTo(0, 0);
   }
 
   // 企業詳細 → その企業に絞ったカレンダー（予約画面）へ
@@ -1457,10 +1874,8 @@
       });
       // 月内の開催日数が少ない企業を上に、多い企業を下に並べる（同数なら時間順を維持）
       uniq.sort((a, b) => (monthCount[a.company] || 0) - (monthCount[b.company] || 0));
-      let chips = uniq.slice(0, 2).map(u =>
-        `<span class="evchip ${u.isPast ? 'is-past' : 'cat-'+u.cat}">${u.name}</span>`
-      ).join('');
-      if (uniq.length > 2) chips += `<span class="evchip more">+${uniq.length - 2}</span>`;
+      // お試し版：企業名のチップの代わりに件数だけを表示
+      let chips = `<span class="evcount">${evs.length}件</span>`;
 
       const tag = evs.length ? 'button' : 'div';
       const cls = 'cell'
@@ -1471,7 +1886,7 @@
         + (isSel?' is-selected':'');
       const handler = evs.length ? ` onclick="selectDay('${key}')" aria-label="${d.getMonth()+1}月${dayNum}日 説明会${evs.length}件"` : '';
       html += `<${tag} class="${cls}"${handler}><span class="d num">${dayNum}</span>`
-        + (evs.length ? `<span class="evchips">${chips}</span>` : '')
+        + (evs.length ? chips : '')
         + `</${tag}>`;
     }
 
@@ -1514,8 +1929,11 @@
     const parts = selectedKey.split('-').map(Number);
     const dObj = new Date(parts[0], parts[1]-1, parts[2]);
     const dow = WEEKDAYS[dObj.getDay()];
-    document.getElementById('panel-date').textContent =
-      `${parts[1]}月${parts[2]}日(${dow}) の説明会`;
+    const _t0 = new Date(_today.getFullYear(), _today.getMonth(), _today.getDate());
+    const _n = Math.round((dObj - _t0) / 86400000);
+    const _rel = _n === 0 ? '本日まで' : (_n >= 1 && _n <= 7) ? `あと${_n}日` : '';
+    document.getElementById('panel-date').innerHTML =
+      `<span>${parts[1]}月${parts[2]}日（${dow}）</span><span class="soon">${_rel}</span>`;
 
     const evs = byDate[selectedKey] || [];
     if (!evs.length) {
@@ -1545,19 +1963,20 @@
     } else if (isPastDeadline) {
       action = `<span class="ev-state full">締切</span>`;
     } else if (currentUser) {
-      action = `<button class="ev-cta cat-${cat}" onclick="event.stopPropagation();openApplyModal('${e.id}')">予約する</button>`;
+      action = `<button class="ev-cta cat-${cat}" onclick="event.stopPropagation();openApplyModal('${e.id}')">申し込む</button>`;
     } else {
-      action = `<button class="ev-cta cat-${cat}" onclick="event.stopPropagation();openModal('login')">予約する</button>`;
+      action = `<button class="ev-cta cat-${cat}" onclick="event.stopPropagation();openModal('login')">申し込む</button>`;
     }
 
     return `
       <div class="ev ${e.isPast ? 'is-past' : ''}" onclick="openDetailModal('${e.id}')">
-        <span class="ev-bar cat-${cat}"></span>
+        <span class="tm">${isTimeUnknown ? '未定' : `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`}${(!isTimeUnknown && e.end_time) ? `<small>〜${e.end_time}</small>` : ''}</span>
         <span class="ev-body">
-          <b>${e.company}</b>
+          <b>${shortCompany(e.company)}</b>
           <span class="et">${e.title}</span>
-          <span class="meta">${timeStr} ・ ${location}</span>
+          <span class="tg"><i class="k-${cat}">${CATEGORY_LABEL[cat] || cat}</i><i>${e.format === 'online' ? 'オンライン' : '会場'}</i>${e.format === 'online' ? '' : (e.prefecture || '')}</span>
         </span>
+        ${typeof evPhotoHTML==='function'?evPhotoHTML(e):''}
         ${action}
       </div>`;
   }
@@ -1630,9 +2049,9 @@
     } else if (e.deadline && new Date(e.deadline) < new Date()) {
       applyEl.innerHTML = `<button class="detail-btn full" style="cursor:not-allowed">締め切り済み</button>`;
     } else if (currentUser) {
-      applyEl.innerHTML = `<button class="detail-btn apply cat-${cat}" onclick="closeModal('detail');openApplyModal('${e.id}')">予約する →</button>`;
+      applyEl.innerHTML = `<button class="detail-btn apply cat-${cat}" onclick="closeModal('detail');openApplyModal('${e.id}')">申し込む →</button>`;
     } else {
-      applyEl.innerHTML = `<button class="detail-btn apply cat-${cat}" onclick="closeModal('detail');openModal('login')">ログインして予約する →</button>`;
+      applyEl.innerHTML = `<button class="detail-btn apply cat-${cat}" onclick="closeModal('detail');openModal('login')">ログインして申し込む →</button>`;
     }
 
     openModal('detail');
@@ -2327,11 +2746,575 @@
   })();
 </script>
 <script>
+  // =========================================================
+  // 【要編集】おすすめバナー（ホームのいちばん上に、横にめくれる形で出る）
+  //   企画の告知や、お金をいただいた告知はここに1件ずつ足す。上から順に並ぶ。
+  //   label  : 左上の小さな札。広告（お金をいただいたもの）は必ず 'PR' にする
+  //   title  : 大きな見出し（2行くらいまで）
+  //   text   : 説明（1〜2行）
+  //   button : ボタンの文字
+  //   color  : 'green'（緑）/ 'pine'（深緑）/ 'blue'（青）/ 'orange'（オレンジ）
+  //   image  : 画像を使うときは画像のURL（なければ '' のまま）
+  //   start / end : 掲載期間（この期間だけ出る）。'2026-12-01' の形。空なら期限なし
+  //   go     : 押したときの行き先
+  //            { event: '説明会のID' }      … その説明会の詳細を開く
+  //            { company: '会社の正式名' }  … その会社の説明会カレンダーを開く
+  //            { guide: 0 }                 … 就活ガイドの○本目を開く（0が1本目）
+  //            { url: 'https://...' }       … 外のページを開く
+  //            { auto: 'next' }             … 1週間以上先で、いちばん近い説明会（自動）
+  // =========================================================
+  const BANNERS = [
+    { label: 'おすすめ', title: '今月のおすすめ説明会', text: '', button: '詳しく見る', color: 'pine', image: '', start: '', end: '', go: { auto: 'next' } },
+    { label: '特集', title: 'はじめての説明会、何を聞けばいい？', text: '当日あわてないための質問の作り方', button: '読む', color: 'blue', image: '', start: '', end: '', go: { guide: 0 } },
+    { label: 'お知らせ', title: '説明会を掲載したい企業さまへ', text: 'ファーマカレンダーへの掲載のご相談を受け付けています', button: '詳しく見る', color: 'orange', image: '', start: '', end: '', go: { url: '' } }
+  ];
+  // 色の組み合わせ（c1=しま模様の濃い色、c2=しま模様の薄い色、c3=角の丸い飾りの色）
+  const BN_COLOR = {
+    blue:   { c1: '#2F5FA8', c2: '#DCE6F5', c3: '#F4DC4F' },
+    green:  { c1: '#1A5741', c2: '#DDEBE2', c3: '#F4DC4F' },
+    pine:   { c1: '#10382C', c2: '#E3EEE8', c3: '#9FD3B4' },
+    orange: { c1: '#B5541C', c2: '#F8E5D8', c3: '#F4DC4F' }
+  };
+  // 角に置く小さな絵（カプセル・錠剤シート・本・ボトル）
+  const BN_DECO = {
+    capsule: c => `<svg viewBox="0 0 60 40"><g transform="rotate(-25 30 20)"><rect x="6" y="12" width="48" height="18" rx="9" fill="#fff" stroke="#1B2A24" stroke-width="2.2"/><path d="M30 12h15a9 9 0 0 1 0 18H30z" fill="${c}" stroke="#1B2A24" stroke-width="2.2"/></g></svg>`,
+    sheet: c => `<svg viewBox="0 0 60 44"><g transform="rotate(-12 30 22)"><rect x="4" y="6" width="52" height="32" rx="4" fill="#E9EEF2" stroke="#1B2A24" stroke-width="2.2"/>${[0,1,2].map(i=>[0,1].map(j=>`<circle cx="${15+i*15}" cy="${16+j*12}" r="4.5" fill="#fff" stroke="${c}" stroke-width="2"/>`).join('')).join('')}</g></svg>`,
+    book: c => `<svg viewBox="0 0 60 44"><g transform="rotate(-8 30 22)"><path d="M30 10C22 5 12 5 5 8v28c7-3 17-3 25 2z" fill="#fff" stroke="#1B2A24" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 10c8-5 18-5 25-2v28c-7-3-17-3-25 2z" fill="#fff" stroke="#1B2A24" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 16h12M11 22h12M37 16h12M37 22h12" stroke="${c}" stroke-width="2"/></g></svg>`,
+    bottle: c => `<svg viewBox="0 0 40 50"><rect x="9" y="4" width="22" height="9" rx="2" fill="${c}" stroke="#1B2A24" stroke-width="2.2"/><rect x="6" y="13" width="28" height="33" rx="6" fill="#fff" stroke="#1B2A24" stroke-width="2.2"/><rect x="11" y="22" width="18" height="12" rx="2" fill="${c}" opacity=".35"/></svg>`
+  };
+  function bannerList() {
+    const today = dateKey(new Date());
+    return BANNERS.filter(b => (!b.start || b.start <= today) && (!b.end || b.end >= today)).map(b => {
+      const x = { ...b };
+      if (b.go.auto === 'next') {
+        const wk = new Date(); wk.setDate(wk.getDate() + 7);
+        const up = allEvents.filter(e => !e.isPast).sort((a, c) => new Date(a.date) - new Date(c.date));
+        const e = up.find(e => new Date(e.date) >= wk) || up[0];
+        if (!e) return null;
+        const d = new Date(e.date);
+        x.title = e.title;
+        x.text = `${shortCompany(e.company)}　${d.getMonth() + 1}月${d.getDate()}日（${WEEKDAYS[d.getDay()]}）${e.format === 'online' ? 'オンライン' : (e.prefecture || '会場')}`;
+        x.go = { event: e.id };
+      }
+      if (x.go.company && !allEvents.some(e => e.company === x.go.company && !e.isPast)) {
+        // 正式名が少し違っても見つかるように、部分一致でさがす
+        const hit = allEvents.find(e => !e.isPast && e.company.includes(x.go.company));
+        if (!hit) return null;
+        x.go = { company: hit.company };
+      }
+      return x;
+    }).filter(Boolean);
+  }
+  function bannerGo(i) {
+    const b = bannerList()[i]; if (!b) return;
+    const g = b.go;
+    if (g.event) openDetailModal(g.event);
+    else if (g.company) { goToCompanyEvents(encodeURIComponent(g.company)); showTab('cal'); }
+    else if (g.guide !== undefined) openSub('guide', g.guide);
+    else if (g.url) window.open(g.url, '_blank');
+    else alert('この告知の行き先は準備中です。');
+  }
+  function bannerHTML() {
+    const bs = bannerList();
+    if (!bs.length) return '';
+    return `<div class="bn-wrap"><div class="bn" id="bnTrack" onscroll="bannerDots()">${bs.map((b, i) => {
+      if (b.image) return `<div class="bn-item img" style="background-image:url('${b.image}')" onclick="bannerGo(${i})" aria-label="${esc(b.title)}"></div>`;
+      const c = BN_COLOR[b.color] || BN_COLOR.green;
+      return `<div class="bn-item" style="--c1:${c.c1};--c2:${c.c2};--c3:${c.c3}" onclick="bannerGo(${i})">
+        <span class="bn-deco tl">${BN_DECO.sheet(c.c1)}</span>
+        <span class="bn-deco tr">${BN_DECO.capsule(c.c1)}</span>
+        <span class="bn-deco bl">${BN_DECO.book(c.c1)}</span>
+        <span class="bn-deco br">${BN_DECO.bottle(c.c1)}</span>
+        <div class="bn-panel">
+          <small><em>${esc(b.label)}</em>${esc(b.text || '')}</small>
+          <b>${esc(b.title)}</b>
+          <i>${esc(b.button || '詳しく見る')} ›</i>
+        </div>
+      </div>`;
+    }).join('')}</div>
+      ${bs.length > 1 ? `<div class="bn-dots">${bs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</div>`;
+  }
+  function bannerDots() {
+    const t = document.getElementById('bnTrack'); if (!t) return;
+    const i = Math.round(t.scrollLeft / (t.children[0].offsetWidth + 10));
+    document.querySelectorAll('.bn-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+  }
+  // 5秒ごとに自動でめくる（指でさわっている間は止める）
+  let bnHold = false;
+  document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('#bnTrack')) bnHold = true; }, { passive: true });
+  document.addEventListener('touchend', () => setTimeout(() => bnHold = false, 4000), { passive: true });
+  setInterval(() => {
+    const t = document.getElementById('bnTrack');
+    if (!t || bnHold || currentTab !== 'home' || !t.offsetParent) return;
+    const w = t.children[0].offsetWidth + 10, n = t.children.length, i = Math.round(t.scrollLeft / w);
+    t.scrollTo({ left: ((i + 1) % n) * w, behavior: 'smooth' });
+  }, 5000);
+
+  // =========================================================
+  // お試し版：ホーム・検索・お気に入り・閲覧履歴・マイページの充実
+  // お気に入り・履歴・通知設定は、この端末の中（localStorage）だけに保存。データベースは使わない。
+  // =========================================================
+  const PC_LS = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const favIds = () => PC_LS.get('pc_fav', []);
+  const histIds = () => PC_LS.get('pc_hist', []);
+  const isFav = id => favIds().includes(id);
+  const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  function toggleFav(id, ev) {
+    if (ev) ev.stopPropagation();
+    let f = favIds();
+    f = f.includes(id) ? f.filter(x => x !== id) : [id, ...f];
+    PC_LS.set('pc_fav', f);
+    document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.classList.toggle('on', f.includes(id)));
+    if (currentTab === 'home') renderHome();
+  }
+  const upcoming = () => allEvents.filter(e => !e.isPast).sort((a, b) => new Date(a.date) - new Date(b.date));
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function relDay(d) {
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const x = new Date(d); x.setHours(0, 0, 0, 0);
+    const n = Math.round((x - t0) / 86400000);
+    return n === 0 ? '本日まで' : (n >= 1 && n <= 7) ? `あと${n}日` : '';
+  }
+  // 【要編集】企業ロゴ。会社名に含まれる言葉 → ロゴ画像のURL。ロゴがない会社は、頭文字の丸と会社名を出す
+  // お試し版用に、各社の公式サイト・薬局検索サイト(EPARK)に出ているロゴを直接読み込んでいる（本番では許可を取った画像に差し替える）
+  const COMPANY_LOGO = {
+    // 企業から許可をもらったロゴだけ、ここに足す。例）'会社名の一部': '/img/xxx.png'
+  };
+  // 店舗・職場の写真（あれば、カードの上に大きく出す）。#の後ろは写真のどこを見せるか
+  const COMPANY_PHOTO = {
+    // 企業から許可をもらった写真だけ、ここに足す。例）'会社名の一部': '/img/xxx.jpg#50% 30%'
+  };
+  function photoHTML(company, cat) {
+    const key = Object.keys(COMPANY_PHOTO).find(k => company.includes(k));
+    if (!key) return '';
+    const [url, p2] = COMPANY_PHOTO[key].split('#'); const [pos, flag] = (p2 || '').split('|');
+    return `<div class="lg photo"><img src="${url}" style="object-position:${pos || 'center'}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('photo');this.remove()">${flag === 'nochip' ? '' : `<span class="lgchip">${logoHTML(company, cat)}</span>`}</div>`;
+  }
+  function logoHTML(company, cat) {
+    const key = Object.keys(COMPANY_LOGO).find(k => company.includes(k));
+    const url = key && COMPANY_LOGO[key];
+    if (url) return `<img class="${url.endsWith('#fill') ? 'fill' : ''}" src="${url.replace('#fill', '')}" alt="${esc(company)}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(shortCompany(company))}',style:'font-weight:700;font-size:13px'}))">`;
+    const nm = shortCompany(company).replace(/[（(【].*$/, '');
+    const col = cat === 'drug' ? '#1E5FA8' : '#1A5741';
+    return `<div class="ph"><i style="background:${col}">${esc(nm[0] || '?')}</i><span>${esc(nm)}</span></div>`;
+  }
+  function cardHTML(e) {
+    const d = new Date(e.date), cat = e.category || 'pharmacy';
+    const tm = (d.getHours() || d.getMinutes()) ? ` ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}〜` : '';
+    const dlDate = e.deadline ? new Date(e.deadline) : null;
+    const r = relDay(dlDate && dlDate >= new Date() ? dlDate : d);
+    const pill = r ? (dlDate && dlDate >= new Date() ? `<span class="dl">締切 ${r}</span>` : `<span class="dl calm">開催 ${r}</span>`) : '';
+    return `<div class="card" onclick="openDetailModal('${e.id}')">
+      ${photoHTML(e.company, cat) || `<div class="lg">${logoHTML(e.company, cat)}</div>`}
+      <div class="ct">${esc(e.title)}</div>
+      <div class="cm">${d.getMonth() + 1}/${d.getDate()}（${WEEKDAYS[d.getDay()]}）${tm}<br>${CATEGORY_LABEL[cat] || cat}・${e.format === 'online' ? 'オンライン' : (e.prefecture || '会場')}</div>
+      ${pill}
+      <button class="fav ${isFav(e.id) ? 'on' : ''}" data-fav="${e.id}" aria-label="お気に入り" onclick="toggleFav('${e.id}', event)">${HEART}</button>
+    </div>`;
+  }
+  // 同じ会社が続けて並ばないように、順番をなるべく保ったまま並べ替える
+  function spreadCo(list) {
+    const rest = list.slice(), out = [];
+    while (rest.length) {
+      const prev = out.length ? out[out.length - 1].company : null;
+      let i = rest.findIndex(e => e.company !== prev);
+      if (i < 0) i = 0;
+      out.push(rest.splice(i, 1)[0]);
+    }
+    return out;
+  }
+  function section(title, sub, list, more) {
+    if (!list.length) return '';
+    return `<div class="sec"><div class="sec-h"><b>${title}<small>${sub || ''}</small></b>${more ? `<a onclick="${more}">すべて見る</a>` : ''}</div>
+      <div class="hs">${spreadCo(list).map(cardHTML).join('')}</div></div>`;
+  }
+
+  // ---- 就活ガイド（短い読み物） ----
+  const GUIDES = [
+    { tag: 'はじめて', t: '説明会って、何を聞けばいい？', s: '当日あわてないための質問の作り方', body: [
+      ['まずは「自分が知りたいこと」を3つ書く', '給与や休みの話は聞きにくいと感じるかもしれませんが、説明会は聞いてよい場です。気になることを3つだけ、紙やメモに書いてから参加しましょう。'],
+      ['質問の例', '「新人研修は何か月ありますか」「1店舗あたり薬剤師は何人いますか」「異動はどのくらいの頻度ですか」「在宅医療にはいつから関われますか」など、数字で答えられる質問は、ほかの会社と比べやすくなります。'],
+      ['終わったらすぐにメモ', '何社か参加すると、どの会社の話だったか混ざってきます。終わったその日に、良かった点と気になった点を1行ずつ残しておきましょう。']
+    ]},
+    { tag: '業界', t: '調剤薬局とドラッグストア、何が違う？', s: '働き方のちがいをざっくり整理', body: [
+      ['調剤薬局', '病院やクリニックの処方箋をもとに、お薬を用意して説明するのが中心です。門前の診療科によって、扱うお薬や患者さんの層が変わります。在宅医療に力を入れている会社も増えています。'],
+      ['ドラッグストア', '調剤に加えて、市販薬（OTC）の相談や健康相談など、お店に来た人の相談に乗る場面が多くなります。店舗運営やマネジメントに関わる道があるのも特徴です。'],
+      ['どちらが良いかは人それぞれ', '同じ業態でも、会社によって働き方は大きく違います。気になる会社は、説明会で実際の1日の流れを聞いてみるのがおすすめです。']
+    ]},
+    { tag: '準備', t: 'オンライン説明会の準備チェック', s: '前日に5分で終わる確認リスト', body: [
+      ['アプリを入れておく', 'Zoomなど、案内されたアプリを前日までに入れて、一度起動しておきましょう。当日の更新で入れないことがあります。'],
+      ['表示名を確認する', '参加するときの名前は「大学名 氏名」にしておくと、企業の人が分かりやすくなります。'],
+      ['カメラ・マイク', 'カメラオフ可の説明会もありますが、念のため顔が明るく映る場所を探しておくと安心です。']
+    ]},
+    { tag: '比べ方', t: '会社を比べるときの5つの軸', s: '迷ったときに使えるものさし', body: [
+      ['1. 教育・研修', '新人研修の長さ、認定薬剤師の取得支援など。'],
+      ['2. 働く場所', '勤務エリア、転居を伴う異動があるか、社宅や住宅手当があるか。'],
+      ['3. 1日の働き方', '処方箋の枚数、薬剤師の人数、残業の目安。'],
+      ['4. 将来の道', '管理薬剤師、エリアマネージャー、本部など、どんな道があるか。'],
+      ['5. 雰囲気', '説明会や見学で話した人の印象も、大切な判断材料です。']
+    ]}
+  ];
+  // 就活ガイドの見た目（記事の順番に、背景色と絵を割り当てる）
+  const GUIDE_LOOK = [
+    { bg: '#E6F1FB', art: '<circle cx="40" cy="30" r="18" fill="#fff" stroke="#2F5FA8" stroke-width="3"/><path d="M33 26a7 7 0 1 1 9 7v4" fill="none" stroke="#2F5FA8" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="42" r="2.2" fill="#2F5FA8"/><rect x="58" y="44" width="26" height="18" rx="4" fill="#F4C24F"/><path d="M62 62l-4 6 9-6" fill="#F4C24F"/>' },
+    { bg: '#F6E2A8', art: '<rect x="14" y="40" width="14" height="26" rx="2" fill="#E9A23B"/><rect x="34" y="30" width="14" height="36" rx="2" fill="#E9A23B"/><rect x="54" y="20" width="14" height="46" rx="2" fill="#E9A23B"/><path d="M72 18l8-10M80 8v10M80 8h-9" stroke="#1E3A6E" stroke-width="3" fill="none" stroke-linecap="round"/>' },
+    { bg: '#DDEEE2', art: '<rect x="16" y="14" width="34" height="46" rx="4" fill="#fff" stroke="#1A5741" stroke-width="3"/><path d="M24 26h18M24 34h18M24 42h12" stroke="#1A5741" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="44" r="14" fill="#F4DC4F"/><path d="M56 44l5 5 9-10" fill="none" stroke="#1A5741" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { bg: '#F1D2B8', art: '<circle cx="32" cy="38" r="20" fill="#fff" stroke="#B5541C" stroke-width="3"/><path d="M32 26v12l8 6" stroke="#B5541C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 22l16 0M60 34h20M60 46h14" stroke="#B5541C" stroke-width="3" stroke-linecap="round"/>' }
+  ];
+  function guideRow() {
+    return `<div class="sec"><div class="sec-h"><b>就活ガイド</b><a onclick="openSub('guides')">すべて見る</a></div>
+      <div class="gd-list">${GUIDES.slice(0, 3).map((g, i) => {
+        const lk = GUIDE_LOOK[i % GUIDE_LOOK.length];
+        return `<div class="gd" onclick="openSub('guide', ${i})"><div class="gd-box" style="background:${lk.bg}"><b>${esc(g.t)}</b><svg viewBox="0 0 90 76">${lk.art}</svg></div><p>${esc(g.s)}</p></div>`;
+      }).join('')}</div></div>`;
+  }
+  function companyRow() {
+    const cs = companyOrderList().filter(c => upcoming().some(e => e.company === c));
+    if (!cs.length) return '';
+    return `<div class="sec"><div class="sec-h"><b>掲載中の企業</b><a onclick="showTab('co')">すべて見る</a></div>
+      <div class="hs">${cs.map(c => {
+        const nx = upcoming().find(e => e.company === c), nd = new Date(nx.date);
+        return `<div class="coc" onclick="goToCompanyEvents('${encodeURIComponent(c)}');showTab('cal')"><b>${esc(shortCompany(c))}</b><span>次回 ${nd.getMonth() + 1}/${nd.getDate()}（${WEEKDAYS[nd.getDay()]}）</span></div>`;
+      }).join('')}</div></div>`;
+  }
+
+  // ---- ホーム ----
+  function renderHome() {
+    const el = document.getElementById('viewHome');
+    const up = upcoming();
+    const now = new Date(), wk = new Date(); wk.setDate(wk.getDate() + 7);
+    const soonDl = up.filter(e => e.deadline && new Date(e.deadline) >= now && new Date(e.deadline) <= wk && !e.is_full);
+    const thisWeek = up.filter(e => new Date(e.date) <= wk);
+    const newest = up.slice().sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).slice(0, 10);
+    const online = up.filter(e => e.format === 'online').slice(0, 10);
+    const venue = up.filter(e => e.format !== 'online').slice(0, 10);
+    const drug = up.filter(e => e.category === 'drug').slice(0, 10);
+    const ph = up.filter(e => (e.category || 'pharmacy') === 'pharmacy').slice(0, 10);
+    const hist = histIds().map(id => eventsById[id]).filter(Boolean).slice(0, 10);
+    const name = currentUser ? (currentUser.user_metadata?.name || '') : '';
+    const resN = currentUser ? allEvents.filter(e => appliedEventIds.has(e.id) && !e.isPast).length : 0;
+    const icon = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+    el.innerHTML = `
+      <div class="hv-search" onclick="showTab('search')">${icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}会社名・キーワードで説明会をさがす</div>
+      ${bannerHTML()}
+      ${section('締切が近い説明会', '1週間以内に締切', soonDl.slice(0, 10), "openSub('list','deadline')")}
+      ${section('今週の説明会', '7日以内', thisWeek.slice(0, 10), "openSub('list','week')")}
+      ${section('新着の説明会', '', newest, '')}
+      ${section('オンラインで参加できる', '家から参加OK', online, "openSub('list','online')")}
+      ${guideRow()}
+      ${section('最近見た説明会', '', hist, "openSub('hist')")}
+      ${up.length ? '' : '<p style="padding:20px 16px;color:var(--sub)">説明会を読み込んでいます…</p>'}`;
+  }
+
+  // ---- 検索 ----
+  // ---- 検索：条件を選んでから「検索する」で初めてさがす ----
+  const SF = { kw: '', fmt: 'all', time: new Set(), co: new Set(), kind: new Set(), shown: false };
+  const SF_TIME = [['am', '〜12時'], ['pm', '12〜17時'], ['night', '17時〜']];
+  const SF_KIND = ['会社説明会', '店舗見学', '自己分析', 'その他'];
+  const SF_KIND_WORDS = { '会社説明会': ['会社説明会', '説明会', '会社紹介', 'どんな会社'], '店舗見学': ['見学'], '自己分析': ['自己分析'] };
+  function kindOf(text) { return Object.keys(SF_KIND_WORDS).filter(k => SF_KIND_WORDS[k].some(w => text.includes(w))); }
+  function sfMatch(e) {
+    const d = new Date(e.date), h = d.getHours(), hasTime = h || d.getMinutes();
+    if (SF.fmt === 'online' && e.format !== 'online') return false;
+    if (SF.fmt === 'venue' && e.format === 'online') return false;
+    if (SF.time.size) {
+      if (!hasTime) return false;
+      const slot = h < 12 ? 'am' : h < 17 ? 'pm' : 'night';
+      if (!SF.time.has(slot)) return false;
+    }
+    if (SF.co.size && !SF.co.has(e.company)) return false;
+    const text = [e.company, e.title, e.description, e.prefecture, CATEGORY_LABEL[e.category || 'pharmacy']].join(' ');
+    if (SF.kind.size) {
+      const ks = kindOf(e.title + ' ' + (e.description || ''));
+      if (![...SF.kind].some(k => k === 'その他' ? !ks.length : ks.includes(k))) return false;
+    }
+    if (SF.kw && !text.includes(SF.kw)) return false;
+    return true;
+  }
+  function sfToggle(group, val) {
+    if (group === 'fmt') SF.fmt = val;
+    else SF[group].has(val) ? SF[group].delete(val) : SF[group].add(val);
+    renderSearch();
+  }
+  function sfClear() { SF.kw = ''; SF.fmt = 'all'; SF.time.clear(); SF.co.clear(); SF.kind.clear(); SF.shown = false; renderSearch(); }
+  function sfRun() { SF.kw = (document.getElementById('searchInput')?.value || '').trim(); saveKw(SF.kw); SF.shown = true; renderSearch(); window.scrollTo(0, 0); }
+  function renderSearch() {
+    const el = document.getElementById('viewSearch');
+    const chip = (group, val, label, on) => `<button class="${on ? 'on' : ''}" onclick="sfToggle('${group}', '${esc(val)}')">${esc(label)}</button>`;
+    const open = e => !e.deadline || new Date(e.deadline) >= new Date();
+    const hits = upcoming().filter(sfMatch).sort((a, b) => (open(b) - open(a)) || (new Date(a.date) - new Date(b.date)));
+    const conds = [SF.fmt !== 'all' ? (SF.fmt === 'online' ? 'オンライン' : '会場') : '', ...[...SF.time].map(t => SF_TIME.find(x => x[0] === t)[1]), ...[...SF.co].map(shortCompany), ...SF.kind, SF.kw].filter(Boolean);
+    if (SF.shown) {
+      let lastDay = '';
+      const rows = hits.map(e => {
+        const d = new Date(e.date), key = `${d.getMonth() + 1}月${d.getDate()}日（${WEEKDAYS[d.getDay()]}）`;
+        const head = key !== lastDay ? `<div class="panel-group-date">${key}</div>` : '';
+        lastDay = key; return head + renderPanelCard(e);
+      }).join('');
+      el.innerHTML = `<button class="subback" onclick="SF.shown=false;renderSearch()">← 条件を変える</button><h2>検索結果 ${hits.length}件</h2>
+        <div class="sf-conds">${conds.length ? conds.map(c => `<span>${esc(c)}</span>`).join('') : '<span>すべての説明会</span>'}</div>
+        ${hits.length ? rows : '<p>この条件の説明会は見つかりませんでした。条件を減らしてみてください。</p>'}`;
+      return;
+    }
+    el.innerHTML = `<button class="subback" onclick="showTab(tabBack)">← もどる</button><h2>さがす</h2>
+      <div class="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="searchInput" type="search" placeholder="キーワード（任意）" value="${esc(SF.kw)}" oninput="SF.kw=this.value.trim();document.getElementById('sfCount').textContent=upcoming().filter(sfMatch).length" onkeydown="if(event.key==='Enter'){this.blur();sfRun()}"></div>
+      <div class="sf-sec"><div class="lbl">時間帯</div>
+        <div class="kw"><button class="${SF.time.size ? '' : 'on'}" onclick="SF.time.clear();renderSearch()">すべて</button>${SF_TIME.map(([v, l]) => chip('time', v, l, SF.time.has(v))).join('')}</div></div>
+      <div class="sf-sec"><div class="lbl">内容</div>
+        <div class="kw">${SF_KIND.map(k => chip('kind', k, k, SF.kind.has(k))).join('')}</div></div>
+      <div class="sf-sec"><div class="lbl">企業</div>
+        <div class="kw">${companyOrderList().map(c => chip('co', c, shortCompany(c), SF.co.has(c))).join('')}</div></div>
+      <div class="sf-bar"><button class="sf-clear" onclick="sfClear()">クリア</button><button class="sf-go" onclick="sfRun()">検索する（<span id="sfCount">${hits.length}</span>件）</button></div>`;
+  }
+  function setKw(k) { SF.kw = k; sfRun(); }
+  function saveKw(k) { k = (k || '').trim(); if (!k) return; PC_LS.set('pc_kw', [k, ...PC_LS.get('pc_kw', []).filter(x => x !== k)].slice(0, 8)); }
+
+  // ---- サブ画面（一覧・お気に入り・履歴・設定・ガイドなど） ----
+  let subBack = 'my';
+  function listPage(title, evs, empty) {
+    return `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>${title}</h2>`
+      + (evs.length ? evs.map(renderPanelCard).join('') : `<p>${empty}</p>`);
+  }
+  function openSub(kind, arg) {
+    subBack = (currentTab === 'sub') ? subBack : currentTab;
+    const el = document.getElementById('viewSub');
+    const up = upcoming();
+    const wk = new Date(); wk.setDate(wk.getDate() + 7);
+    let html = '';
+    if (kind === 'list') {
+      const m = {
+        online: ['オンラインで参加できる説明会', up.filter(e => e.format === 'online')],
+        venue: ['会場で会える説明会', up.filter(e => e.format !== 'online')],
+        drug: ['ドラッグストアの説明会', up.filter(e => e.category === 'drug')],
+        pharmacy: ['調剤薬局の説明会', up.filter(e => (e.category || 'pharmacy') === 'pharmacy')],
+        week: ['今週の説明会', up.filter(e => new Date(e.date) <= wk)],
+        deadline: ['締切が近い説明会', up.filter(e => e.deadline && new Date(e.deadline) >= new Date() && new Date(e.deadline) <= wk)]
+      }[arg];
+      html = listPage(m[0], m[1], '該当する説明会はありません。');
+    } else if (kind === 'fav') {
+      html = listPage('お気に入り', favIds().map(id => eventsById[id]).filter(Boolean), '♡を押した説明会が、ここに並びます。') + '<div class="note">お気に入りは、この端末の中だけに保存されます。</div>';
+    } else if (kind === 'hist') {
+      html = listPage('最近見た説明会', histIds().map(id => eventsById[id]).filter(Boolean), '説明会の詳細を開くと、ここに残ります。')
+        + (histIds().length ? `<button class="row" onclick="PC_LS.set('pc_hist',[]);openSub('hist')"><span>履歴を消す</span><span>›</span></button>` : '');
+    } else if (kind === 'notify') {
+      const s = PC_LS.get('pc_notify', { newEv: true, remind: true, dl: true, mail: false });
+      const t = (k, l, d) => `<label class="tog"><span>${l}<br><small style="color:var(--sub);font-size:12px">${d}</small></span><input type="checkbox" ${s[k] ? 'checked' : ''} onchange="const s=PC_LS.get('pc_notify',{});s['${k}']=this.checked;PC_LS.set('pc_notify',s)"></label>`;
+      html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>通知の設定</h2>
+        ${t('newEv', '新しい説明会のお知らせ', 'お気に入りの企業が説明会を出したとき')}
+        ${t('remind', '予約した説明会の前日リマインド', '前日の夜にお知らせ')}
+        ${t('dl', '締切が近いお知らせ', 'お気に入りの説明会の締切3日前')}
+        ${t('mail', 'メールでも受け取る', '登録したメールアドレスあて')}
+        <div class="note">設定は保存されますが、通知はまだ届きません（準備中）。</div>`;
+    } else if (kind === 'profile') {
+      const u = currentUser, md = u?.user_metadata || {};
+      html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>プロフィール</h2>`
+        + (u ? `<div class="tog"><span>お名前</span><span>${esc(md.name || '未登録')}</span></div>
+          <div class="tog"><span>メールアドレス</span><span style="font-size:13px">${esc(u.email || '')}</span></div>
+          <button class="row" onclick="openEditProfileModal()"><span>登録内容を変更する</span><span>›</span></button>`
+          : `<p>ログインすると、登録した内容が表示されます。</p><button class="bigbtn" onclick="openModal('login')">ログインする</button>`);
+    } else if (kind === 'settings') {
+      const u = currentUser;
+      const r = (fn, label, extra, cls) => `<button class="row ${cls || ''}" onclick="${fn}"><span>${label}</span>${extra ? `<small>${extra}</small>` : ''}<span>›</span></button>`;
+      html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>設定</h2>
+      <div class="mgrp">設定</div>
+      ${r("openSub('profile')", 'プロフィール', '')}
+      ${r("openSub('notify')", '通知の設定', '')}
+      <div class="mgrp">サポート</div>
+      ${r("openSub('guides')", '就活ガイド', GUIDES.length + '本')}
+      ${r("openSub('faq')", 'よくある質問', '')}
+      ${r("openSub('contact')", 'お問い合わせ', '')}
+      ${r('openPrivacyModal()', 'プライバシーポリシー', '')}
+      ${u ? `<div class="mgrp">アカウント</div>${r('handleLogout()', 'ログアウト', '')}${r('openWithdrawModal()', '退会', '', 'danger')}` : ''}`;
+    } else if (kind === 'faq') {
+      const q = [
+        ['説明会の予約にお金はかかりますか？', 'かかりません。ファーマカレンダーの利用はすべて無料です。'],
+        ['予約をキャンセルしたいときは？', '説明会の詳細を開き、「申し込みをキャンセル」を押してください。企業から別の案内がある場合は、そちらに従ってください。'],
+        ['オンライン説明会の参加URLはどこで分かりますか？', '多くの場合、申し込み後に企業から登録メールアドレスあてに届きます。'],
+        ['登録した情報は、企業に伝わりますか？', '申し込んだ説明会の企業にだけ、参加に必要な情報が伝わります。くわしくはプライバシーポリシーをご覧ください。'],
+        ['卒業年度や大学名を変えたいときは？', 'マイページの「プロフィール」から変更できます。']
+      ];
+      html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>よくある質問</h2><div class="faq">${q.map(x => `<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div>`;
+    } else if (kind === 'contact') {
+      html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>お問い合わせ</h2>
+        <p>ファーマカレンダーについてのご意見・ご質問は、こちらから受け付けます。</p>
+        <div class="note">お問い合わせの窓口は準備中です。</div>`;
+    } else if (kind === 'guides') {
+      html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>就活ガイド</h2>`
+        + GUIDES.map((g, i) => `<button class="row" onclick="openSub('guide', ${i})"><span><small style="color:var(--g);margin:0 6px 0 0">${g.tag}</small>${g.t}</span><span>›</span></button>`).join('');
+    } else if (kind === 'guide') {
+      const g = GUIDES[arg];
+      html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><div class="art"><small style="color:var(--g);border:1px solid var(--g);padding:0 5px;font-size:11px">${g.tag}</small><h3>${g.t}</h3>`
+        + g.body.map(b => `<h4>${b[0]}</h4><p>${b[1]}</p>`).join('') + '</div>';
+    }
+    el.innerHTML = html;
+    showTab('sub', true);
+  }
+
+  // ---- タブの切り替え（上書き） ----
+  let tabBack = 'home', lastFind = 'cal';
+  function showTab(t, keep) {
+    if ((t === 'search' || t === 'msg') && currentTab !== 'search' && currentTab !== 'msg') tabBack = (currentTab && currentTab !== 'sub') ? currentTab : 'home';
+    currentTab = t;
+    const main = document.querySelector('main.cal-wrap');
+    main.style.display = (t === 'cal' || t === 'co') ? '' : 'none';
+    if (t === 'cal') setView('calendar');
+    if (t === 'co') setView('company');
+    currentTab = t;
+    const views = { home: 'viewHome', search: 'viewSearch', sub: 'viewSub', res: 'viewReserve', msg: 'viewMsg', my: 'viewMy' };
+    Object.entries(views).forEach(([k, id]) => document.getElementById(id).style.display = (k === t || (t === 'dm' && k === 'msg')) ? '' : 'none');
+    const onFind = (t === 'cal' || t === 'co' || t === 'search');
+    document.getElementById('hdrSearch').style.display = onFind ? '' : 'none';
+    document.getElementById('hdrGear').style.display = onFind ? 'none' : '';
+    if (t === 'cal' || t === 'co') { lastFind = t; ['cal', 'co'].forEach(k => document.getElementById('seg-' + k).classList.toggle('on', k === t)); }
+    if (t === 'dm') renderDM();
+    if (t === 'home') renderHome();
+    if (t === 'search') { renderSearch(); }
+    if (t === 'res') renderReserveTab();
+    if (t === 'my') renderMyTab();
+    if (t === 'msg') { renderMsg(); PC_LS.set('pc_msg_seen', 1); document.getElementById('msgDot').style.display = 'none'; }
+    const navOf = { home: 'bt-home', search: 'bt-find', cal: 'bt-find', co: 'bt-find', res: 'bt-res', dm: 'bt-dm', my: 'bt-my' };
+    const active = navOf[t] || (t === 'sub' ? navOf[subBack] : null);
+    ['bt-home', 'bt-find', 'bt-res', 'bt-dm', 'bt-my'].forEach(b => document.getElementById(b).classList.toggle('on', b === active));
+    window.scrollTo(0, 0);
+  }
+  function renderDM() {
+    document.getElementById('viewMsg').innerHTML = `<h2>メッセージ</h2>
+      <div class="dm-empty"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>
+        <b>企業とのメッセージはここに届きます</b>
+        <p>説明会に申し込んだ企業からの連絡や、当日の案内がここに表示されます。（準備中）</p>
+        <button class="bigbtn" onclick="showTab('cal')">説明会をさがす</button></div>`;
+  }
+  function renderMsg() {
+    document.getElementById('viewMsg').innerHTML = `<button class="subback" onclick="showTab(tabBack)">← もどる</button><h2>お知らせ</h2>
+      <div class="notice"><small>運営より</small><b>ファーマカレンダーへようこそ</b><p>気になる日付から、説明会をさがしてみてください。♡を押すと、お気に入りに残せます。</p></div>
+      <div class="notice"><small>運営より</small><b>企業からのメッセージ機能は準備中です</b><p>説明会を予約した企業からの連絡が、ここに届くようになる予定です。</p></div>`;
+  }
+
+  // ---- マイページ（上書き） ----
+  function renderMyTab() {
+    const el = document.getElementById('viewMy');
+    const u = currentUser, md = u?.user_metadata || {};
+    const name = u ? (md.name || u.email) : 'ゲスト';
+    const filled = u ? ['name', 'university', 'year', 'phone'].filter(k => md[k]).length : 0;
+    const pct = u ? Math.round(filled / 4 * 100) : 0;
+    const resN = u ? allEvents.filter(e => appliedEventIds.has(e.id) && !e.isPast).length : 0;
+    const r = (fn, label, extra, cls) => `<button class="row ${cls || ''}" onclick="${fn}"><span>${label}</span>${extra ? `<small>${extra}</small>` : ''}<span>›</span></button>`;
+    el.innerHTML = `<div class="prof"><div class="av">${esc((name || '?')[0])}</div><div><b>${esc(name)}${u ? ' さん' : ''}</b><span>${u ? esc(md.university || '') : 'ログインすると予約ができます'}</span>
+        ${u ? `<div class="meter"><i style="width:${pct}%"></i></div><span>プロフィール ${pct}% 入力済み</span>` : ''}</div></div>
+      ${u ? '' : `<button class="bigbtn" onclick="openModal('login')">ログイン</button><p style="text-align:center;margin:10px 0 0"><a href="#" onclick="openModal('signup');return false" style="color:var(--g)">はじめての方は新規登録</a></p>`}
+      <div class="hv-stats">
+        <button onclick="showTab('res')"><b>${resN}</b><span>予約中</span></button>
+        <button onclick="openSub('fav')"><b>${favIds().filter(id => eventsById[id]).length}</b><span>お気に入り</span></button>
+        <button onclick="openSub('hist')"><b>${histIds().filter(id => eventsById[id]).length}</b><span>見た説明会</span></button>
+      </div>
+      <div class="mgrp">説明会</div>
+      ${r("showTab('res')", '予約した説明会', resN ? resN + '件' : '')}
+      ${r("openSub('fav')", 'お気に入り', favIds().filter(id => eventsById[id]).length + '件')}
+      ${r("openSub('hist')", '最近見た説明会', histIds().filter(id => eventsById[id]).length + '件')}
+      <div class="mgrp">設定</div>
+      ${r("openSub('settings')", '設定・サポート', '')}`;
+  }
+
+  // ---- 説明会の詳細：お気に入りボタンと閲覧履歴を足す ----
+  // 企業の公式LINE（友だち追加のURL）。URLを入れた会社だけ、企業ページと説明会の詳細に「LINEで友だち追加」ボタンが出る
+  const COMPANY_LINE = {
+    // '会社名の一部': 'https://lin.ee/xxxxxxx',
+  };
+  function lineBtnHTML(company) {
+    const key = Object.keys(COMPANY_LINE).find(k => company.includes(k));
+    // お試し版：URL未登録の会社も、お試しログイン中は見本のボタンを出す（押すと説明が出るだけ）
+    const demo = !key;
+    const href = key ? COMPANY_LINE[key] : '#';
+    const extra = key ? 'target="_blank" rel="noopener"' : `onclick="event.preventDefault();alert('公式LINEの友だち追加は準備中です。\\nもうしばらくお待ちください。')"`;
+    return `<a class="line-add" href="${href}" ${extra}><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.8 6.9 2.8 11c0 3.7 3.2 6.8 7.6 7.4.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.4c1.4-1.5 2-3 2-4.6 0-4.1-4-7.5-9.2-7.5z"/></svg>LINEで友だち追加</a>`;
+  }
+  // 詳細画面・企業ページの上に出す写真（なければロゴ）
+  function heroHTML(company, cat) {
+    const key = Object.keys(COMPANY_PHOTO).find(k => company.includes(k));
+    if (key) {
+      const [url, p2] = COMPANY_PHOTO[key].split('#'); const [pos, flag] = (p2 || '').split('|');
+      return `<div class="pchero"><img src="${url}" style="object-position:${pos || 'center'}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nophoto');this.remove()">${flag === 'nochip' ? '' : `<span class="lgchip">${logoHTML(company, cat)}</span>`}</div>`;
+    }
+    return `<div class="pchero nophoto"><span class="lgchip">${logoHTML(company, cat)}</span></div>`;
+  }
+  // 企業一覧：ロゴ入りのカードで並べる
+  window.showCompanyList = function () {
+    document.getElementById('companyDetailView').style.display = 'none';
+    const listEl = document.getElementById('companyListView');
+    listEl.style.display = '';
+    const companies = companyOrderList();
+    const up = upcoming();
+    listEl.innerHTML = companies.length ? '<div class="co-list">' + companies.map(c => {
+      const evs = up.filter(e => e.company === c);
+      const cats = [...new Set(allEvents.filter(e => e.company === c).map(e => CATEGORY_LABEL[e.category || 'pharmacy']))].join('/');
+      const nOpen = evs.filter(e => !e.deadline || new Date(e.deadline) >= new Date()).length;
+      return `<button class="co-card" onclick="showCompanyDetail('${encodeURIComponent(c)}')">
+        <div class="co-lg">${logoHTML(c, (allEvents.find(e => e.company === c) || {}).category)}</div>
+        <div class="co-tx"><b>${esc(shortCompany(c))}</b><span>${esc(cats)}</span><small>${nOpen ? '申込受付中の説明会 ' + nOpen + '件' : '受付中の説明会はありません'}</small></div>
+      </button>`;
+    }).join('') + '</div>' : '<div class="panel-empty" style="padding:8px 4px">掲載企業がありません。</div>';
+  };
+  window.showCompanyDetail = (function (orig) {
+    return function (encoded) {
+      orig(encoded);
+      const el = document.getElementById('companyDetailView');
+      el.querySelector('.cd-name')?.insertAdjacentHTML('beforebegin', heroHTML(decodeURIComponent(encoded)));
+      el.querySelector('.cd-cta')?.insertAdjacentHTML('afterend', lineBtnHTML(decodeURIComponent(encoded)));
+      window.scrollTo({ top: 0, behavior: 'instant' }); setTimeout(() => window.scrollTo({ top: 0, behavior: 'instant' }), 60);
+    };
+  })(window.showCompanyDetail);
+  window.openDetailModal = (function (orig) {
+    return function (id) {
+      orig(id);
+      const ev0 = (typeof eventsById !== 'undefined' && eventsById[id]) || allEvents.find(x => String(x.id) === String(id));
+      document.getElementById('detailHero')?.remove();
+      if (ev0) document.getElementById('detailTitle').insertAdjacentHTML('beforebegin', '<div id="detailHero">' + heroHTML(ev0.company, ev0.category) + '</div>');
+      document.getElementById('detailLine')?.remove();
+      if (ev0 && lineBtnHTML(ev0.company)) document.getElementById('detailMeta').insertAdjacentHTML('afterend', '<div id="detailLine">' + lineBtnHTML(ev0.company) + '</div>');
+      PC_LS.set('pc_hist', [id, ...histIds().filter(x => x !== id)].slice(0, 30));
+      const box = document.getElementById('detailMeta');
+      const old = document.getElementById('detailFavBtn'); if (old) old.remove();
+      const b = document.createElement('button');
+      b.id = 'detailFavBtn'; b.className = 'detail-fav' + (isFav(id) ? ' on' : ''); b.dataset.fav = id;
+      b.innerHTML = HEART + '<span>お気に入り</span>';
+      b.onclick = ev => toggleFav(id, ev);
+      box.after(b);
+    };
+  })(window.openDetailModal);
+
+  // ---- データ読み込み後にホームなどを描き直す ----
+  window.renderList = (function (orig) {
+    return function () { orig(); if (currentTab === 'home') renderHome(); if (currentTab === 'my') renderMyTab(); };
+  })(window.renderList);
+
+  if (!PC_LS.get('pc_msg_seen', 0)) document.getElementById('msgDot').style.display = 'block';
+  showTab('home');
+</script>
+<script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/service-worker.js').catch(() => {});
     });
   }
+</script>
+<script>
+/* 日付ごとの説明会一覧に、企業の写真（なければロゴ）を入れる */
+(function(){
+  window.evPhotoHTML=function(e){
+    const cat=e.category||'pharmacy';
+    const key=Object.keys(COMPANY_PHOTO).find(k=>(e.company||'').includes(k));
+    let ph;
+    if(key){const [url,p2]=COMPANY_PHOTO[key].split('#');const pos=(p2||'').split('|')[0];
+      ph='<span class="evph"><img class="ph-img" src="'+url+'" style="object-position:'+(pos||'center')+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(&quot;logo&quot;);this.outerHTML=this.parentNode.dataset.lg"></span>';
+      ph=ph.replace('<span class="evph">','<span class="evph" data-lg="'+logoHTML(e.company,cat).replace(/"/g,'&quot;')+'">');
+    }else return '';
+    return ph;
+  };
+})();
 </script>
 </body>
 </html>
