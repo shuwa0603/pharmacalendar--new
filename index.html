@@ -722,6 +722,7 @@
     .pchero.nophoto .lgchip{position:static;height:auto;max-width:80%;box-shadow:none;background:none}
     .pchero.nophoto .lgchip img{height:64px}
     #detailModal .modal-close{z-index:2;background:#fff;border-radius:50%;width:34px;height:34px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+    #detailModal .modal-close,#privacyModal .modal-close{position:sticky;top:10px;float:right;margin:-14px -14px -20px 8px;z-index:5}
     #companyDetailView .pchero{margin-top:8px}
     #bt-dm{position:relative}
     .dm-badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#E5484D;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;box-sizing:border-box}
@@ -1544,7 +1545,7 @@
       el.innerHTML = `<h2>予約した説明会</h2><p>ログインすると、予約した説明会がここに日付順で並びます。</p><button class="bigbtn" onclick="openModal('login')">ログインする</button>`;
       return;
     }
-    const evs = allEvents.filter(e => appliedEventIds.has(e.id)).sort((a, b) => new Date(a.date) - new Date(b.date));
+    const evs = allEvents.filter(e => appliedEventIds.has(e.id) && !e.isPast).sort((a, b) => new Date(a.date) - new Date(b.date));
     if (!evs.length) { el.innerHTML = `<h2>予約した説明会</h2><p>まだ予約した説明会はありません。</p>`; return; }
     let html = '<h2>予約した説明会</h2>', last = '';
     evs.forEach(e => {
@@ -2671,6 +2672,7 @@
     appliedEventIds = new Set();
     updateNavForLoggedOut();
     renderList();
+    if (typeof showTab === 'function') showTab('home');
   }
 
   // =============================================
