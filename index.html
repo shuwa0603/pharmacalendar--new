@@ -3269,6 +3269,12 @@
       document.getElementById('detailHero')?.remove();
       if (ev0) document.getElementById('detailTitle').insertAdjacentHTML('beforebegin', '<div id="detailHero">' + heroHTML(ev0.company, ev0.category) + '</div>');
       document.getElementById('detailLine')?.remove();
+      const dcEl = document.getElementById('detailCompany');
+      if (ev0 && dcEl && !dcEl.querySelector('.to-co')) {
+        dcEl.insertAdjacentHTML('beforeend', ' <span class="to-co" style="font-weight:400;color:var(--g);white-space:nowrap">企業ページを見る ›</span>');
+        dcEl.style.cursor = 'pointer';
+        dcEl.onclick = () => { closeModal('detail'); showTab('co'); showCompanyDetail(encodeURIComponent(ev0.company)); };
+      }
       if (ev0 && lineBtnHTML(ev0.company)) document.getElementById('detailMeta').insertAdjacentHTML('afterend', '<div id="detailLine">' + lineBtnHTML(ev0.company) + '</div>');
       PC_LS.set('pc_hist', [id, ...histIds().filter(x => x !== id)].slice(0, 30));
       const box = document.getElementById('detailMeta');
@@ -3313,7 +3319,7 @@
 </script>
 
 <style>
-.co-feat{list-style:none;margin:4px 0 0;padding:0}.co-feat li{font-size:12.5px;line-height:1.7;color:#55645d;white-space:nowrap;overflow:hidden}.co-feat li::before{content:"・"}
+.co-feat{list-style:none;margin:4px 0 0;padding:0}.co-feat li{font-size:12.5px;line-height:1.7;color:#55645d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.co-feat li::before{content:"・"}
 .cprof{margin:0 16px 14px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;background:#fff}
 .cprof h4{font-size:14px;color:var(--pine);margin:12px 0 4px}
 .cprof dl{margin:0}
@@ -3346,20 +3352,6 @@ const COMPANY_PROFILE = {
     hp: 'https://www.ph-k.co.jp/w_new_grad/pharma/'
   }
 };
-// 1行に収まる特徴だけを、最大2つ残す（長くて2行になるものは出さない）
-function fitFeatures(ul) {
-  const run = () => {
-    if (!ul.isConnected) return;
-    if (!ul.clientWidth) { setTimeout(run, 150); return; }
-    let shown = 0;
-    [...ul.children].forEach(li => {
-      li.style.display = '';
-      if (shown >= 2 || li.scrollWidth > li.clientWidth + 1) li.style.display = 'none'; else shown++;
-    });
-    if (!shown) ul.style.display = 'none';
-  };
-  run();
-}
 function profileKey(c) { return Object.keys(COMPANY_PROFILE).find(k => c.includes(k)); }
 window.showCompanyDetail = (function (orig) {
   return function (encoded) {
@@ -3370,7 +3362,7 @@ window.showCompanyDetail = (function (orig) {
     const row = (a, b) => '<div class="r"><dt>' + a + '</dt><dd>' + esc(b) + '</dd></div>';
     const html = '<div class="cprof"><h4>特徴</h4><ul>' + p.features.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
       + '<h4>会社情報</h4><dl>' + row('業種', p.category) + row('本社', p.address) + row('創業', p.founded)
-      + row('従業員数', p.staff) + row('薬剤師数', p.pharmacists) + row('主な出店エリア', p.area) + '</dl>'
+      + row('従業員数', p.staff) + row('薬剤師数', p.pharmacists) + row('出店エリア', p.area) + '</dl>'
       + (/^https?:\/\//.test(p.hp) ? '<a class="hp" href="' + esc(p.hp) + '" rel="noopener">ホームページを見る →</a>' : '') + '</div>';
     const el = document.getElementById('companyDetailView');
     const anchor = el.querySelector('.cd-detail') || el.querySelector('.cd-name');
@@ -3386,8 +3378,7 @@ window.showCompanyList = (function (orig) {
       const key = profileKey(decodeURIComponent(m[1]));
       if (!key) return;
       const tx = card.querySelector('.co-tx');
-      if (tx && !tx.querySelector('.co-feat')) tx.insertAdjacentHTML('beforeend', '<ul class="co-feat">' + COMPANY_PROFILE[key].features.slice().sort((p, q) => p.length - q.length).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
-      fitFeatures(tx.querySelector('.co-feat'));
+      if (tx && !tx.querySelector('.co-feat')) tx.insertAdjacentHTML('beforeend', '<ul class="co-feat">' + COMPANY_PROFILE[key].features.slice(0, 3).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
     });
   };
 })(window.showCompanyList);
