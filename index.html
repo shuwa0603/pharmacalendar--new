@@ -2874,10 +2874,16 @@
   // お試し版用に、各社の公式サイト・薬局検索サイト(EPARK)に出ているロゴを直接読み込んでいる（本番では許可を取った画像に差し替える）
   const COMPANY_LOGO = {
     // 企業から許可をもらったロゴだけ、ここに足す。例）'会社名の一部': '/img/xxx.png'
+    'ノムラ薬局': '/img/nomura-logo.png',
+    'うさぎ薬局': '/img/usagi-logo.png',
+    'アイリスファーマ': '/img/iris-logo.png',
   };
   // 店舗・職場の写真（あれば、カードの上に大きく出す）。#の後ろは写真のどこを見せるか
   const COMPANY_PHOTO = {
     // 企業から許可をもらった写真だけ、ここに足す。例）'会社名の一部': '/img/xxx.jpg#50% 30%'
+    'ノムラ薬局': '/img/nomura-hero.jpg#50% 35%',
+    'うさぎ薬局': '/img/usagi-hero.jpg#50% 30%',
+    'アイリスファーマ': '/img/iris-hero.jpg#50% 50%',
   };
   function photoHTML(company, cat) {
     const key = Object.keys(COMPANY_PHOTO).find(k => company.includes(k));
@@ -3209,6 +3215,9 @@
   // 企業の公式LINE（友だち追加のURL）。URLを入れた会社だけ、企業ページと説明会の詳細に「LINEで友だち追加」ボタンが出る
   const COMPANY_LINE = {
     // '会社名の一部': 'https://lin.ee/xxxxxxx',
+    'ノムラ薬局': 'https://line.me/R/ti/p/@919jvzmi',
+    'うさぎ薬局': 'https://lin.ee/POoY5F3',
+    'アイリスファーマ': 'https://x.gd/E9GvG',
   };
   function lineBtnHTML(company) {
     const key = Object.keys(COMPANY_LINE).find(k => company.includes(k));
@@ -3301,6 +3310,72 @@
     return ph;
   };
 })();
+</script>
+
+<style>
+.co-feat{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.co-feat i{font-style:normal;font-size:11.5px;color:var(--pine);background:#eaf4ee;border-radius:999px;padding:3px 9px;font-weight:700}
+.cprof{margin:0 16px 14px;border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;background:#fff}
+.cprof h4{font-size:14px;color:var(--pine);margin:12px 0 4px}
+.cprof dl{margin:0}
+.cprof .r{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.6}
+.cprof .r:last-child{border-bottom:none}
+.cprof dt{width:84px;flex:none;color:#6b7a73;font-weight:700}
+.cprof dd{margin:0;flex:1;word-break:break-all}
+.cprof ul{margin:4px 0 0;padding-left:20px;font-size:13.5px;line-height:1.8}
+.cprof .hp{display:block;text-align:center;margin-top:12px;padding:11px 0;border:1.5px solid var(--g);color:var(--g)!important;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
+</style>
+<script>
+// 企業が入力フォームで答えた内容（久芳さんが確認して追加する）
+const COMPANY_PROFILE = {
+  'ノムラ薬局': {
+    category: '調剤薬局', address: '東京都日野市豊田3-32-4 ノムラメディカルビル5F', founded: '1976年', staff: '181名', pharmacists: '109名',
+    area: '東京都日野市、八王子市、国分寺市、多摩市、府中市、立川市、国立市の都内7市',
+    features: ['お店はすべて東京の多摩エリアにあり、引越しを伴う異動がない', '大きな病院の門前、駅前、在宅専門など、いろいろなタイプの薬局で経験が積める', '日野市内シェアNo.1の薬局（日野市の処方せんの約3.5枚に1枚を受付）'],
+    hp: 'https://www.nomura-ph.co.jp/'
+  },
+  'うさぎ薬局': {
+    category: '調剤薬局', address: '静岡県伊東市大室高原8丁目314-3', founded: '1999年', staff: '473名', pharmacists: '154名',
+    area: '静岡県、東京都、埼玉県、千葉県、神奈川県',
+    features: ['地域密着型の展開', '多職種連携が社内でできる', '在宅に力を入れている'],
+    hp: 'https://usagipharmacy.com/'
+  },
+  'アイリスファーマ': {
+    category: '調剤薬局', address: '東京都千代田区神田錦町1-1 神田橋安田ビル', founded: '1996年', staff: '約600名', pharmacists: '400名',
+    area: '東京、神奈川、千葉、埼玉',
+    features: ['配属店舗を選べる', '移動しなくても幅広く学べる', '多職種連携ができる'],
+    hp: 'https://www.ph-k.co.jp/w_new_grad/pharma/'
+  }
+};
+function profileKey(c) { return Object.keys(COMPANY_PROFILE).find(k => c.includes(k)); }
+window.showCompanyDetail = (function (orig) {
+  return function (encoded) {
+    orig(encoded);
+    const key = profileKey(decodeURIComponent(encoded));
+    if (!key) return;
+    const p = COMPANY_PROFILE[key];
+    const row = (a, b) => '<div class="r"><dt>' + a + '</dt><dd>' + esc(b) + '</dd></div>';
+    const html = '<div class="cprof"><h4>特徴</h4><ul>' + p.features.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+      + '<h4>会社情報</h4><dl>' + row('業種', p.category) + row('本社', p.address) + row('創業', p.founded)
+      + row('従業員数', p.staff) + row('薬剤師数', p.pharmacists) + row('主な出店エリア', p.area) + '</dl>'
+      + (/^https?:\/\//.test(p.hp) ? '<a class="hp" href="' + esc(p.hp) + '" target="_blank" rel="noopener">ホームページを見る →</a>' : '') + '</div>';
+    const el = document.getElementById('companyDetailView');
+    const anchor = el.querySelector('.cd-detail') || el.querySelector('.cd-name');
+    if (anchor) anchor.insertAdjacentHTML('afterend', html);
+  };
+})(window.showCompanyDetail);
+window.showCompanyList = (function (orig) {
+  return function () {
+    orig();
+    document.querySelectorAll('#companyListView .co-card').forEach(card => {
+      const m = (card.getAttribute('onclick') || '').match(/'([^']+)'/);
+      if (!m) return;
+      const key = profileKey(decodeURIComponent(m[1]));
+      if (!key) return;
+      const tx = card.querySelector('.co-tx');
+      if (tx && !tx.querySelector('.co-feat')) tx.insertAdjacentHTML('beforeend', '<div class="co-feat">' + COMPANY_PROFILE[key].features.slice(0, 2).map(x => '<i>' + esc(x) + '</i>').join('') + '</div>');
+    });
+  };
+})(window.showCompanyList);
 </script>
 </body>
 </html>
