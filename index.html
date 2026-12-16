@@ -3249,7 +3249,7 @@
       const nOpen = evs.filter(e => !e.deadline || new Date(e.deadline) >= new Date()).length;
       return `<button class="co-card" onclick="showCompanyDetail('${encodeURIComponent(c)}')">
         <div class="co-lg">${logoHTML(c, (allEvents.find(e => e.company === c) || {}).category)}</div>
-        <div class="co-tx"><b>${esc(shortCompany(c))}</b></div>
+        <div class="co-tx"><b>${esc(shortCompany(c))}</b><span>${esc(cats)}</span></div>
       </button>`;
     }).join('') + '</div>' : '<div class="panel-empty" style="padding:8px 4px">掲載企業がありません。</div>';
   };
