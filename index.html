@@ -651,6 +651,11 @@
     .card .lg.nologo::before{content:"";position:absolute;width:52%;height:95%;left:-14%;bottom:-40%;background:var(--c3);border-radius:50%}
     .card .lg.nologo::after{content:"";position:absolute;width:46%;height:90%;right:-12%;top:-42%;background:var(--c3);border-radius:50%}
     .card .lg.nologo .na{position:absolute;z-index:2;display:block}
+    .card .lg.nologo .na.cp{left:22px;top:13px;width:22px;z-index:3}
+    .card .lg.nologo .na.bk{right:25px;bottom:1px;width:24px;z-index:3}
+    .card .lg.nologo .na.cp2{right:4px;bottom:46px;width:22px;z-index:3}
+    .card .lg.nologo .na.t1{right:9px;bottom:31px;width:14px}
+    .card .lg.nologo .na.t2{left:34px;top:3px;width:13px}
     .card .lg.nologo .na svg{width:100%;height:auto;display:block}
     .card .lg.nologo .na.tl{left:4px;top:3px;width:26px}
     .card .lg.nologo .na.br{right:5px;bottom:3px;width:20px}
@@ -2919,6 +2924,7 @@
     let s = 0; const k = shortCompany(company); for (let i = 0; i < k.length; i++) s = (s * 31 + k.charCodeAt(i)) >>> 0;
     return PH_PALETTE[s % PH_PALETTE.length];
   }
+  const TABLET = c => '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff" stroke="#1B2A24" stroke-width="2.4"/><path d="M8.7 31.3L31.3 8.7" stroke="' + c + '" stroke-width="2.6"/></svg>';
   const PH_ART = ['blue','green','orange','pine'];
   const PERSON = c => '<svg viewBox="0 0 40 50"><circle cx="20" cy="13" r="8" fill="#FFE3CC" stroke="#1B2A24" stroke-width="2"/><path d="M12 11c0-7 16-7 16 0c-4-3-12-3-16 0z" fill="#1B2A24"/><path d="M6 49c0-12 5-20 14-20s14 8 14 20z" fill="#fff" stroke="#1B2A24" stroke-width="2"/><path d="M20 35v9M15.5 39.5h9" stroke="' + c + '" stroke-width="2.6" stroke-linecap="round"/></svg>';
   const POINTER = c => '<svg viewBox="0 0 48 60"><path d="M4 59c0-14 6-23 16-23s16 9 16 23z" fill="#fff" stroke="#1B2A24" stroke-width="2"/><path d="M15 37l5 9 5-9" fill="' + c + '" stroke="#1B2A24" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="20" r="9" fill="#FFE3CC" stroke="#1B2A24" stroke-width="2"/><path d="M11 19c-1-11 19-11 18-1c-4-4-12-5-18 1z" fill="' + c + '" stroke="#1B2A24" stroke-width="1.2"/><circle cx="17" cy="21" r="1.1" fill="#1B2A24"/><circle cx="23" cy="21" r="1.1" fill="#1B2A24"/><path d="M17.5 25c1.5 1.6 3.5 1.6 5 0" stroke="#1B2A24" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M33 40c4-2 7-6 8-13" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M33 40c4-2 7-6 8-13" stroke="#1B2A24" stroke-width="2" stroke-linecap="round" fill="none" transform="translate(-3.2 0)"/><path d="M36.6 39c4-2 7-6 8-13" stroke="#1B2A24" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="41.5" cy="25" r="3.6" fill="#FFE3CC" stroke="#1B2A24" stroke-width="1.8"/><path d="M41.5 22V14" stroke="#FFE3CC" stroke-width="3.6" stroke-linecap="round"/><path d="M36 9l-3-3M41.5 7V2.5M47 9l3-3" stroke="#F4B400" stroke-width="1.8" stroke-linecap="round" transform="translate(-4 0)"/></svg>';
@@ -2928,7 +2934,7 @@
     const nm = k.replace(/[（(【].*$/, '');
     const dec = s % 2 ? BN_DECO.capsule(c.c1) : BN_DECO.sheet(c.c1);
     const dec2 = s % 2 ? BN_DECO.bottle(c.c1) : BN_DECO.book(c.c1);
-    return `<div class="lg nologo" style="--c1:${c.c1};--c2:${c.c2};--c3:${c.c3}"><span class="dots"></span><span class="na tl">${BN_DECO.sheet(c.c1)}</span><span class="na bl"></span><span class="na br">${BN_DECO.bottle(c.c1)}</span><div class="npanel"><b>${esc(nm)}</b></div></div>`;
+    return `<div class="lg nologo" style="--c1:${c.c1};--c2:${c.c2};--c3:${c.c3}"><span class="dots"></span><span class="na tl">${BN_DECO.sheet(c.c1)}</span><span class="na bl"></span><span class="na br">${BN_DECO.bottle(c.c1)}</span><span class="na cp">${BN_DECO.capsule(c.c1)}</span><span class="na bk">${BN_DECO.book(c.c1)}</span><span class="na cp2">${BN_DECO.capsule(c.c1)}</span><span class="na t1">${TABLET(c.c1)}</span><span class="na t2">${TABLET(c.c1)}</span><div class="npanel"><b>${esc(nm)}</b></div></div>`;
   }
   function hasLogo(company) { return !!Object.keys(COMPANY_LOGO).find(k => company.includes(k)); }
   function cardHTML(e) {
