@@ -667,6 +667,9 @@
     .coc b{display:block;font-size:14px;line-height:1.4;min-height:40px}
     .coc span{font-size:12px;color:var(--sub)}
     .sbox{display:flex;align-items:center;gap:8px;border:1px solid var(--g);padding:0 10px;margin-bottom:12px}
+    #viewSearch .sbox{border-color:var(--line);margin:-6px 0 12px;height:46px;box-sizing:border-box;padding:0 12px}
+    #viewSearch .sbox:focus-within{border-color:var(--g)}
+    .hv-search{height:46px;box-sizing:border-box}
     .sbox svg{width:18px;height:18px;fill:none;stroke:var(--sub);stroke-width:1.8;flex:none}
     .sbox input{flex:1;border:none;outline:none;background:transparent;-webkit-appearance:none;appearance:none;padding:11px 0;font-size:16px;font-family:inherit;min-width:0}
     .kw{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
@@ -2755,9 +2758,9 @@
   //            { auto: 'next' }             … 1週間以上先で、いちばん近い説明会（自動）
   // =========================================================
   const BANNERS = [
-    { label: 'おすすめ', title: '今月のおすすめ説明会', text: '', button: '詳しく見る', color: 'pine', image: '', start: '', end: '', go: { auto: 'next' } },
-    { label: '特集', title: 'はじめての説明会、何を聞けばいい？', text: '当日あわてないための質問の作り方', button: '読む', color: 'blue', image: '', start: '', end: '', go: { guide: 0 } },
-    { label: 'お知らせ', title: '説明会を掲載したい企業さまへ', text: 'ファーマカレンダーへの掲載のご相談を受け付けています', button: '詳しく見る', color: 'orange', image: '', start: '', end: '', go: { url: '' } }
+    { label: 'はじめて', title: '説明会って、何を聞けばいい？', text: '当日あわてないための質問の作り方', button: '読む', color: 'blue', image: '', start: '', end: '', go: { guide: 0 } },
+    { label: '業界', title: '調剤薬局とドラッグストア、何が違う？', text: '働き方の違いをやさしく解説', button: '読む', color: 'green', image: '', start: '', end: '', go: { guide: 1 } },
+    { label: '準備', title: 'オンライン説明会の準備チェック', text: '前日に5分で終わる確認リスト', button: '読む', color: 'orange', image: '', start: '', end: '', go: { guide: 2 } }
   ];
   // 色の組み合わせ（c1=しま模様の濃い色、c2=しま模様の薄い色、c3=角の丸い飾りの色）
   const BN_COLOR = {
@@ -3056,9 +3059,9 @@
         ${hits.length ? rows : '<p>この条件の説明会は見つかりませんでした。条件を減らしてみてください。</p>'}`;
       return;
     }
-    el.innerHTML = `<button class="subback" onclick="showTab(tabBack)">← もどる</button><h2>さがす</h2>
-      <div class="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    el.innerHTML = `<div class="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
         <input id="searchInput" type="search" placeholder="キーワード（任意）" value="${esc(SF.kw)}" oninput="SF.kw=this.value.trim();document.getElementById('sfCount').textContent=upcoming().filter(sfMatch).length" onkeydown="if(event.key==='Enter'){this.blur();sfRun()}"></div>
+      <button class="subback" onclick="showTab(tabBack)">← もどる</button>
       <div class="sf-sec"><div class="lbl">時間帯</div>
         <div class="kw"><button class="${SF.time.size ? '' : 'on'}" onclick="SF.time.clear();renderSearch()">すべて</button>${SF_TIME.map(([v, l]) => chip('time', v, l, SF.time.has(v))).join('')}</div></div>
       <div class="sf-sec"><div class="lbl">内容</div>
@@ -3271,9 +3274,12 @@
       document.getElementById('detailLine')?.remove();
       const dcEl = document.getElementById('detailCompany');
       if (ev0 && dcEl && !dcEl.querySelector('.to-co')) {
-        dcEl.insertAdjacentHTML('beforeend', ' <span class="to-co" style="font-weight:400;color:var(--g);white-space:nowrap">企業ページを見る ›</span>');
+        dcEl.insertAdjacentHTML('beforeend', ' <span class="to-co" style="font-weight:400;color:var(--g);white-space:nowrap">企業詳細 ›</span>');
         dcEl.style.cursor = 'pointer';
-        dcEl.onclick = () => { closeModal('detail'); showTab('co'); showCompanyDetail(encodeURIComponent(ev0.company)); };
+        const goCo = () => { closeModal('detail'); showTab('co'); showCompanyDetail(encodeURIComponent(ev0.company)); };
+        dcEl.onclick = goCo;
+        const hero = document.getElementById('detailHero');
+        if (hero) { hero.style.cursor = 'pointer'; hero.onclick = goCo; }
       }
       if (ev0 && lineBtnHTML(ev0.company)) document.getElementById('detailMeta').insertAdjacentHTML('afterend', '<div id="detailLine">' + lineBtnHTML(ev0.company) + '</div>');
       PC_LS.set('pc_hist', [id, ...histIds().filter(x => x !== id)].slice(0, 30));
