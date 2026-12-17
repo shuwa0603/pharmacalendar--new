@@ -644,7 +644,14 @@
     .card .lg .ph{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
     .card .lg .ph i{font-style:normal;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
     .card .lg .ph span{font-size:13px;font-weight:700;line-height:1.3;color:var(--ink)}
-    .card .ct{font-size:14px;font-weight:700;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px;color:var(--ink)}
+    .card .ct{font-size:14px;font-weight:700;line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px;color:var(--g)}
+    .card .more-btn{display:block;margin-top:8px;text-align:center;background:var(--g);color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:8px 0}
+    .card .lg.nologo{border:none;position:relative;background:linear-gradient(135deg,var(--c1),var(--c2));overflow:hidden}
+    .card .lg.nologo::before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.14);right:-24px;top:-30px}
+    .card .lg.nologo::after{content:"";position:absolute;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.10);left:-16px;bottom:-22px}
+    .card .lg.nologo .ph{position:relative;z-index:1}
+    .card .lg.nologo .ph i{background:rgba(255,255,255,.22)!important;border:2px solid rgba(255,255,255,.8);width:44px;height:44px}
+    .card .lg.nologo .ph span{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25)}
     .card .cm{font-size:12px;color:#8A8F8C;margin-top:3px;line-height:1.5}
     .card .dl{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--soon);background:#FBEDE4;border-radius:99px;padding:2px 10px}
     .card .dl.calm{color:var(--g);background:#E6F0EA}
@@ -2899,9 +2906,15 @@
     const url = key && COMPANY_LOGO[key];
     if (url) return `<img class="${url.endsWith('#fill') ? 'fill' : ''}" src="${url.replace('#fill', '')}" alt="${esc(company)}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(shortCompany(company))}',style:'font-weight:700;font-size:13px'}))">`;
     const nm = shortCompany(company).replace(/[（(【].*$/, '');
-    const col = cat === 'drug' ? '#1E5FA8' : '#1A5741';
-    return `<div class="ph"><i style="background:${col}">${esc(nm[0] || '?')}</i><span>${esc(nm)}</span></div>`;
+    const pc = phColors(company);
+    return `<div class="ph"><i style="background:linear-gradient(135deg,${pc[0]},${pc[1]})">${esc(nm[0] || '?')}</i><span>${esc(nm)}</span></div>`;
   }
+  const PH_PALETTE = [['#1A5741','#3E9A72'],['#1E5FA8','#4A9BD9'],['#B5541C','#E8924F'],['#6B4FA0','#A98BD6'],['#0F7C86','#43BFC7'],['#B03A5B','#E7798F']];
+  function phColors(company) {
+    let s = 0; const k = shortCompany(company); for (let i = 0; i < k.length; i++) s = (s * 31 + k.charCodeAt(i)) >>> 0;
+    return PH_PALETTE[s % PH_PALETTE.length];
+  }
+  function hasLogo(company) { return !!Object.keys(COMPANY_LOGO).find(k => company.includes(k)); }
   function cardHTML(e) {
     const d = new Date(e.date), cat = e.category || 'pharmacy';
     const tm = (d.getHours() || d.getMinutes()) ? ` ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}〜` : '';
@@ -2909,10 +2922,11 @@
     const r = relDay(dlDate && dlDate >= new Date() ? dlDate : d);
     const pill = r ? (dlDate && dlDate >= new Date() ? `<span class="dl">締切 ${r}</span>` : `<span class="dl calm">開催 ${r}</span>`) : '';
     return `<div class="card" onclick="openDetailModal('${e.id}')">
-      ${photoHTML(e.company, cat) || `<div class="lg">${logoHTML(e.company, cat)}</div>`}
+      ${photoHTML(e.company, cat) || (hasLogo(e.company) ? `<div class="lg">${logoHTML(e.company, cat)}</div>` : `<div class="lg nologo" style="--c1:${phColors(e.company)[0]};--c2:${phColors(e.company)[1]}">${logoHTML(e.company, cat)}</div>`)}
       <div class="ct">${esc(e.title)}</div>
       <div class="cm">${d.getMonth() + 1}/${d.getDate()}（${WEEKDAYS[d.getDay()]}）${tm}<br>${CATEGORY_LABEL[cat] || cat}・${e.format === 'online' ? 'オンライン' : (e.prefecture || '会場')}</div>
       ${pill}
+      <span class="more-btn">詳細を見る ›</span>
       <button class="fav ${isFav(e.id) ? 'on' : ''}" data-fav="${e.id}" aria-label="お気に入り" onclick="toggleFav('${e.id}', event)">${HEART}</button>
     </div>`;
   }
