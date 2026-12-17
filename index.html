@@ -3406,5 +3406,76 @@ window.showCompanyList = (function (orig) {
   };
 })(window.showCompanyList);
 </script>
+<style>
+.co-card{position:relative}
+.co-heart{position:absolute;top:8px;right:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--sub);cursor:pointer;border-radius:50%}
+.co-heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.co-heart.on{color:var(--soon)}
+.co-heart.on svg,.detail-fav.on svg{fill:currentColor}
+.co-tx{padding-right:30px}
+</style>
+<script>
+// 企業のお気に入り（この端末の中だけに保存。データベースは使わない）
+const favCos = () => PC_LS.get('pc_favco', []);
+const isFavCo = c => favCos().includes(c);
+function toggleFavCo(enc, ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  const c = decodeURIComponent(enc);
+  let f = favCos();
+  f = f.includes(c) ? f.filter(x => x !== c) : [c, ...f];
+  PC_LS.set('pc_favco', f);
+  document.querySelectorAll('[data-favco]').forEach(b => {
+    if (decodeURIComponent(b.dataset.favco) === c) b.classList.toggle('on', f.includes(c));
+  });
+  if (currentTab === 'my') renderMyTab();
+}
+function favCoHeart(c) {
+  const e = encodeURIComponent(c);
+  return '<span class="co-heart' + (isFavCo(c) ? ' on' : '') + '" role="button" aria-label="お気に入り" data-favco="' + e + '" onclick="toggleFavCo(\'' + e + '\', event)">' + HEART + '</span>';
+}
+function addHearts(root) {
+  root.querySelectorAll('.co-card').forEach(card => {
+    if (card.querySelector('.co-heart')) return;
+    const m = /showCompanyDetail\('([^']+)'\)/.exec(card.getAttribute('onclick') || '');
+    if (m) card.insertAdjacentHTML('beforeend', favCoHeart(decodeURIComponent(m[1])));
+  });
+}
+window.showCompanyList = (function (orig) {
+  return function () { orig.apply(this, arguments); addHearts(document.getElementById('companyListView')); };
+})(window.showCompanyList);
+window.showCompanyDetail = (function (orig) {
+  return function (encoded) {
+    orig(encoded);
+    const c = decodeURIComponent(encoded);
+    const nm = document.querySelector('#companyDetailView .cd-name');
+    if (!nm || document.querySelector('#companyDetailView .detail-fav')) return;
+    const b = document.createElement('button');
+    b.className = 'detail-fav' + (isFavCo(c) ? ' on' : ''); b.dataset.favco = encodeURIComponent(c);
+    b.innerHTML = HEART + '<span>お気に入り</span>';
+    b.onclick = ev => toggleFavCo(encodeURIComponent(c), ev);
+    nm.after(b);
+  };
+})(window.showCompanyDetail);
+window.openSub = (function (orig) {
+  return function (kind, arg) {
+    orig(kind, arg);
+    if (kind !== 'favco') return;
+    const list = favCos();
+    const cards = list.map(c => '<button class="co-card" onclick="showTab(\'co\');showCompanyDetail(\'' + encodeURIComponent(c) + '\')"><div class="co-lg">' + logoHTML(c, (allEvents.find(e => e.company === c) || {}).category) + '</div><div class="co-tx"><b>' + esc(shortCompany(c)) + '</b></div></button>').join('');
+    document.getElementById('viewSub').innerHTML = '<button class="subback" onclick="showTab(subBack)">← もどる</button><h2>お気に入りの企業</h2>'
+      + (list.length ? '<div class="co-list" style="padding:0">' + cards + '</div>' : '<p>企業の♡を押すと、ここに並びます。</p>')
+      + '<div class="note">お気に入りは、この端末の中だけに保存されます。</div>';
+    addHearts(document.getElementById('viewSub'));
+  };
+})(window.openSub);
+window.renderMyTab = (function (orig) {
+  return function () {
+    orig.apply(this, arguments);
+    const el = document.getElementById('viewMy');
+    const rows = [...el.querySelectorAll('.row')].find(r => r.getAttribute('onclick') === "openSub('fav')");
+    if (rows && !el.querySelector('.row-favco')) rows.insertAdjacentHTML('afterend', '<button class="row row-favco" onclick="openSub(\'favco\')"><span>お気に入りの企業</span><small>' + favCos().length + '社</small><span>›</span></button>');
+  };
+})(window.renderMyTab);
+</script>
 </body>
 </html>
