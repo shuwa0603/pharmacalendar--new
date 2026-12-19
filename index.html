@@ -732,6 +732,10 @@
     .card .lg.photo .lgchip{position:absolute;left:6px;bottom:6px;height:30px;max-width:70%;background:#fff;border-radius:8px;padding:3px 7px;display:flex;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}
     .card .lg.photo .lgchip img{height:24px;width:auto;max-width:100%;object-fit:contain}
     .card .lg.photo .lgchip .ph{flex-direction:row;gap:5px}.card .lg.photo .lgchip .ph i{width:20px;height:20px;font-size:11px}.card .lg.photo .lgchip .ph span{font-size:11px}
+    .card .lg.photo.logoimg{background:#fff;border:1px solid #E4E7E3}
+    .card .lg.photo.logoimg>img{object-fit:contain;padding:8px;box-sizing:border-box}
+    .pchero.logoimg{background:#fff;border:1px solid #E4E7E3}
+    .pchero.logoimg>img{object-fit:contain;padding:12px;box-sizing:border-box}
     .pchero{position:relative;height:180px;border-radius:12px;overflow:hidden;background:#EEF0ED;margin:0 0 14px}
     .pchero>img{width:100%;height:100%;object-fit:cover;display:block}
     .pchero .lgchip{position:absolute;left:10px;bottom:10px;height:40px;max-width:70%;background:#fff;border-radius:10px;padding:5px 10px;display:flex;align-items:center;box-shadow:0 1px 6px rgba(0,0,0,.18)}
@@ -2916,6 +2920,9 @@
     '徳永薬局': '/img/tokunaga-hero.jpg#50% 40%',
     'akホールディングス': '/img/ak-hero.jpg#50% 50%',
     'マエノ薬局': '/img/maeno-hero.jpg#50% 30%',
+    // パンダ薬局：ロゴをそのままイメージ画像として使う（|logo = 切り取らず全体を表示、左下の小さいロゴは出さない）
+    'パンダ薬局': '/img/panda-hero.jpg#50% 50%|nochip',
+    'ワイエム': '/img/panda-hero.jpg#50% 50%|nochip',
     '南山堂': '/img/nanzando-hero.jpg#50% 25%',
     'クスリのアオキ': '/img/aoki-hero.jpg#50% 25%',
   };
@@ -2923,7 +2930,7 @@
     const key = Object.keys(COMPANY_PHOTO).find(k => company.includes(k));
     if (!key) return '';
     const [url, p2] = COMPANY_PHOTO[key].split('#'); const [pos, flag] = (p2 || '').split('|');
-    return `<div class="lg photo"><img src="${url}" style="object-position:${pos || 'center'}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('photo');this.remove()">${flag === 'nochip' ? '' : `<span class="lgchip">${logoHTML(company, cat)}</span>`}</div>`;
+    return `<div class="lg photo${flag === 'logo' ? ' logoimg' : ''}"><img src="${url}" style="object-position:${pos || 'center'}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('photo');this.remove()">${flag === 'nochip' || flag === 'logo' ? '' : `<span class="lgchip">${logoHTML(company, cat)}</span>`}</div>`;
   }
   function logoHTML(company, cat) {
     const key = Object.keys(COMPANY_LOGO).find(k => company.includes(k));
@@ -3303,7 +3310,7 @@
     const key = Object.keys(COMPANY_PHOTO).find(k => company.includes(k));
     if (key) {
       const [url, p2] = COMPANY_PHOTO[key].split('#'); const [pos, flag] = (p2 || '').split('|');
-      return `<div class="pchero"><img src="${url}" style="object-position:${pos || 'center'}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nophoto');this.remove()">${flag === 'nochip' ? '' : `<span class="lgchip">${logoHTML(company, cat)}</span>`}</div>`;
+      return `<div class="pchero${flag === 'logo' ? ' logoimg' : ''}"><img src="${url}" style="object-position:${pos || 'center'}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nophoto');this.remove()">${flag === 'nochip' || flag === 'logo' ? '' : `<span class="lgchip">${logoHTML(company, cat)}</span>`}</div>`;
     }
     if (!hasLogo(company)) return `<div class="pchero art">${phArt(company).replace('class="lg nologo"', 'class="lg nologo big"')}<img alt="" width="1" height="1" style="position:absolute;opacity:0" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="fitArt(this)"></div>`;
     return `<div class="pchero nophoto"><span class="lgchip">${logoHTML(company, cat)}</span></div>`;
