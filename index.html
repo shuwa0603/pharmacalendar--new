@@ -2905,6 +2905,7 @@
     'パンダ薬局': '/img/panda-logo.png',
     'ワイエム': '/img/panda-logo.png',
     'マエノ薬局': '/img/maeno-logo2.png',
+    '南山堂': '/img/nanzando-logo.png',
   };
   // 店舗・職場の写真（あれば、カードの上に大きく出す）。#の後ろは写真のどこを見せるか
   const COMPANY_PHOTO = {
@@ -2915,6 +2916,7 @@
     '徳永薬局': '/img/tokunaga-hero.jpg#50% 40%',
     'akホールディングス': '/img/ak-hero.jpg#50% 50%',
     'マエノ薬局': '/img/maeno-hero.jpg#50% 30%',
+    '南山堂': '/img/nanzando-hero.jpg#50% 25%',
   };
   function photoHTML(company, cat) {
     const key = Object.keys(COMPANY_PHOTO).find(k => company.includes(k));
@@ -3276,6 +3278,7 @@
     'ワイエム': 'https://liff.line.me/2007566830-Xy08EkGq?id=786zteuw5716&liff_id=2007566830-Xy08EkGq',
     'クスリのアオキ': 'http://page.line.me/582ywxoz',
     'マエノ薬局': 'https://lin.ee/kMvOBex',
+    '南山堂': 'https://lin.ee/M8HQexC',
   };
   function lineBtnHTML(company) {
     const key = Object.keys(COMPANY_LINE).find(k => company.includes(k));
@@ -3467,6 +3470,13 @@ const COMPANY_PROFILE = {
     features: ['処方薬だけじゃなく、漢方・OTC・栄養相談で支える！', '管理栄養士監修の健康カフェ併設（2店舗）', '終末期まで自宅で過ごしたいという想いに応える薬局'],
     notes: ['一人ひとりに寄り添う「最大よりも最良のかかりつけ薬局」を目指し、全店に管理栄養士・登録販売者が在籍しています', '処方箋が無くても気軽に立ち寄ってほしいという想いから生まれた健康カフェ。赤羽本店、門前仲町店です！赤羽本店は通年で健康ジェラートを扱っています', '在宅の拠点店舗や「在宅部」を中心に、HPN（在宅中心静脈栄養）や終末期まで対応しております'],
     hp: 'https://www.maeno-yakkyoku.co.jp/'
+  },
+  '南山堂': {
+    name: '株式会社南山堂', category: '調剤薬局', address: '東京都港区港南2-16-4 品川グランドセントラルタワー17階', founded: '1991年', staff: '約780名', pharmacists: '約490名',
+    area: '関東（東京都中心）、東海、北陸、関西（大阪府）',
+    features: ['働きやすさ', '広がるキャリア', '経済面での支援'],
+    notes: ['自宅から通勤できる地域限定勤務コースを選択可能です。個人ノルマはなく、チームワークを大切にする働きやすい環境です。', '若手の挑戦を後押しし、管理薬剤師やマネージャー、本部業務など多彩な進路が広がっています。入社1年目では定期面談を行い、今後のキャリアを一緒に考えます。', '薬学生向けに2つの制度を用意。奨学金の返済を最大300万円サポートする「奨学金返済サポート制度」と、5・6年次に月額5万円を支給する「薬学生キャリア支援制度」で皆さまの学びを応援します。'],
+    hp: 'https://www.nanzando.co.jp/', embed: true
   }
 };
 function coBack() {
