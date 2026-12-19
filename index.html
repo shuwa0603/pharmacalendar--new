@@ -2900,11 +2900,11 @@
     'ノムラ薬局': '/img/nomura-logo.png',
     'うさぎ薬局': '/img/usagi-logo.png',
     'アイリスファーマ': '/img/iris-logo.png',
-    '徳永薬局': '/img/tokunaga-logo.png',
+    '徳永薬局': '/img/tokunaga-logo2.png',
     'akホールディングス': '/img/ak-logo.png',
     'パンダ薬局': '/img/panda-logo.png',
     'ワイエム': '/img/panda-logo.png',
-    'マエノ薬局': '/img/maeno-logo.png',
+    'マエノ薬局': '/img/maeno-logo2.png',
   };
   // 店舗・職場の写真（あれば、カードの上に大きく出す）。#の後ろは写真のどこを見せるか
   const COMPANY_PHOTO = {
@@ -3596,6 +3596,17 @@ window.renderMyTab = (function (orig) {
 #companyDetailView .detail-fav{margin-left:16px}
 #companyDetailView .line-add{margin:0 16px 16px}
 #companyDetailView .cprof{margin-top:4px}
+/* 会社情報：見出しの帯の下に内容 */
+.cprof .r{display:block;padding:0;border-bottom:none;margin:0 0 8px}
+.cprof dt{width:auto;background:#E9ECEA;color:#3c4a43;padding:7px 12px;border-radius:4px;font-size:13px}
+.cprof dd{padding:10px 12px 6px;font-size:14px;line-height:1.7}
+/* 写真がなくロゴだけの企業：白地で大きく */
+.pchero.nophoto{height:160px;background:#fff}
+.pchero.nophoto .lgchip{max-width:86%}
+.pchero.nophoto .lgchip img{height:auto;width:auto;max-height:130px;max-width:100%}
+/* 企業のページの写真は切らずに全体を出す */
+#companyDetailView .pchero:not(.nophoto):not(.art){height:auto;background:#fff}
+#companyDetailView .pchero:not(.nophoto):not(.art)>img{height:auto;object-fit:contain}
 </style>
 <script>
 // 企業一覧から開くときの位置を覚える／ボタンを特徴の上に並べる
