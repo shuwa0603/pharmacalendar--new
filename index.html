@@ -2930,7 +2930,7 @@
     if (url) return `<img class="${url.endsWith('#fill') ? 'fill' : ''}" src="${url.replace('#fill', '')}" alt="${esc(company)}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(shortCompany(company))}',style:'font-weight:700;font-size:13px'}))">`;
     const nm = shortCompany(company).replace(/[（(【].*$/, '');
     const pc = phColors(company);
-    return `<div class="ph dflt"><img src="/img/default-icon.png" alt="${esc(nm)}"></div>`;
+    return `<div class="ph dflt"><img src="/img/default-icon2.png" alt="${esc(nm)}"></div>`;
   }
   const PH_PALETTE = [['#1A5741','#3E9A72'],['#1E5FA8','#4A9BD9'],['#B5541C','#E8924F'],['#6B4FA0','#A98BD6'],['#0F7C86','#43BFC7'],['#B03A5B','#E7798F']];
   function phColors(company) {
@@ -3599,7 +3599,7 @@ window.renderMyTab = (function (orig) {
 })(window.renderMyTab);
 </script>
 <style>
-.co-lg .ph.dflt img{width:68px;height:68px;object-fit:contain}
+.co-lg .ph.dflt img{width:90px;height:68px;object-fit:contain}
 .co-lg{width:90px!important;height:68px!important;margin-left:-8px;margin-right:-6px}
 .co-card{min-height:146px}
 .co-tx{flex:1;min-width:0;overflow:hidden}
