@@ -2930,7 +2930,7 @@
     if (url) return `<img class="${url.endsWith('#fill') ? 'fill' : ''}" src="${url.replace('#fill', '')}" alt="${esc(company)}" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${esc(shortCompany(company))}',style:'font-weight:700;font-size:13px'}))">`;
     const nm = shortCompany(company).replace(/[（(【].*$/, '');
     const pc = phColors(company);
-    return `<div class="ph dflt"><img src="/img/default-icon2.png" alt="${esc(nm)}"></div>`;
+    return `<div class="ph dflt"><img src="/img/default-icon3.png" alt="${esc(nm)}"></div>`;
   }
   const PH_PALETTE = [['#1A5741','#3E9A72'],['#1E5FA8','#4A9BD9'],['#B5541C','#E8924F'],['#6B4FA0','#A98BD6'],['#0F7C86','#43BFC7'],['#B03A5B','#E7798F']];
   function phColors(company) {
@@ -2979,7 +2979,7 @@
   function section(title, sub, list, more) {
     if (!list.length) return '';
     return `<div class="sec"><div class="sec-h"><b>${title}<small>${sub || ''}</small></b>${more ? `<a onclick="${more}">すべて見る</a>` : ''}</div>
-      <div class="hs">${spreadCo(list).map(cardHTML).join('')}</div></div>`;
+      <div class="hs">${spreadCo(list).filter((e, i, a) => i === 0 || e.company !== a[i - 1].company).map(title === '新着の説明会' ? (e => cardHTML(e).replace(/<span class="dl calm">[^<]*<\/span>/, '')) : cardHTML).join('')}</div></div>`;
   }
 
   // ---- 就活ガイド（短い読み物） ----
@@ -3034,8 +3034,11 @@
   // ---- ホーム ----
   function renderHome() {
     const el = document.getElementById('viewHome');
-    const up = upcoming();
+    const up0 = upcoming();
     const now = new Date(), wk = new Date(); wk.setDate(wk.getDate() + 7);
+    // ホームには、写真のある企業の、締切が過ぎていない説明会だけを出す
+    const hasPhotoCo = c => !!Object.keys(COMPANY_PHOTO).find(k => (c || '').includes(k));
+    const up = up0.filter(e => hasPhotoCo(e.company) && !(e.deadline && new Date(e.deadline) < now));
     const soonDl = up.filter(e => e.deadline && new Date(e.deadline) >= now && new Date(e.deadline) <= wk && !e.is_full);
     const thisWeek = up.filter(e => new Date(e.date) <= wk);
     const newest = up.slice().sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).slice(0, 10);
@@ -3055,7 +3058,7 @@
       ${section('新着の説明会', '', newest, '')}
       ${section('オンラインで参加できる', '家から参加OK', online, "openSub('list','online')")}
       ${guideRow()}
-      ${up.length ? '' : '<p style="padding:20px 16px;color:var(--sub)">説明会を読み込んでいます…</p>'}`;
+      ${up0.length ? '' : '<p style="padding:20px 16px;color:var(--sub)">説明会を読み込んでいます…</p>'}`;
   }
 
   // ---- 検索 ----
@@ -3599,7 +3602,7 @@ window.renderMyTab = (function (orig) {
 })(window.renderMyTab);
 </script>
 <style>
-.co-lg .ph.dflt img{width:90px;height:68px;object-fit:contain}
+.co-lg .ph.dflt img{width:68px;height:68px;object-fit:contain}
 .co-lg{width:90px!important;height:68px!important;margin-left:-8px;margin-right:-6px}
 .co-card{min-height:146px}
 .co-tx{flex:1;min-width:0;overflow:hidden}
