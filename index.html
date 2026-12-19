@@ -832,6 +832,7 @@
     .modal{border-radius:16px!important}
     .ev .tg,.ev [class*="tag"]{border-radius:6px!important}
     button[onclick*="changeMonth"],.nav-btn,.month-nav button{border-radius:10px!important}
+.cprof .fnote{display:block;margin-top:3px;font-size:12.5px;line-height:1.6;font-weight:400;color:#5c6b64}
 </style>
 </head>
 <body>
@@ -3463,7 +3464,8 @@ const COMPANY_PROFILE = {
   'マエノ薬局': {
     category: '調剤薬局', address: '〒115-0055 東京都北区赤羽西1-4-12 トレディパーチェ赤羽 6階', founded: '1936年（創立）', established: '1950年', staff: '200名', pharmacists: '90名',
     area: '東京都：12店舗（北区、中野区、世田谷区、江東区）、埼玉県：2店舗（さいたま市、草加市）　計14店舗',
-    features: ['処方薬だけじゃなく、漢方・OTC・栄養相談で支える', '管理栄養士監修の健康カフェ併設（2店舗）', '終末期まで自宅で過ごしたいという想いに応える薬局'],
+    features: ['処方薬だけじゃなく、漢方・OTC・栄養相談で支える！', '管理栄養士監修の健康カフェ併設（2店舗）', '終末期まで自宅で過ごしたいという想いに応える薬局'],
+    notes: ['一人ひとりに寄り添う「最大よりも最良のかかりつけ薬局」を目指し、全店に管理栄養士・登録販売者が在籍しています', '処方箋が無くても気軽に立ち寄ってほしいという想いから生まれた健康カフェ。赤羽本店、門前仲町店です！赤羽本店は通年で健康ジェラートを扱っています', '在宅の拠点店舗や「在宅部」を中心に、HPN（在宅中心静脈栄養）や終末期まで対応しております'],
     hp: 'https://www.maeno-yakkyoku.co.jp/'
   }
 };
@@ -3492,7 +3494,7 @@ window.showCompanyDetail = (function (orig) {
     if (!key) return;
     const p = COMPANY_PROFILE[key];
     const row = (a, b) => '<div class="r"><dt>' + a + '</dt><dd>' + esc(b) + '</dd></div>';
-    const html = '<div class="cprof"><h4>特徴</h4><ul>' + p.features.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+    const html = '<div class="cprof"><h4>特徴</h4><ul>' + p.features.map((x, i) => '<li>' + esc(x) + (p.notes && p.notes[i] ? '<span class="fnote">' + esc(p.notes[i]) + '</span>' : '') + '</li>').join('') + '</ul>'
       + '<h4>会社情報</h4><dl>' + row('業種', p.category) + row('本社', p.address) + row('創業', p.founded) + (p.established ? row('設立', p.established) : '')
       + row('従業員数', p.staff) + row('薬剤師数', p.pharmacists) + row('出店エリア', p.area) + '</dl>'
       + (/^https?:\/\//.test(p.hp) ? '<a class="hp" href="' + esc(p.hp) + '" rel="noopener"' + (p.embed ? ' onclick="return openSite(this.href)"' : '') + '>ホームページを見る →</a>' : '') + '</div>';
