@@ -3497,6 +3497,31 @@ function openSite(url) {
   document.body.appendChild(w);
   return false;
 }
+// 企業ページ →「この企業の説明会に申し込む」で開いた予約画面に、戻るボタンを付ける
+function rmCalBack() { const b = document.getElementById('calBackBar'); if (b) b.remove(); }
+window.goToCompanyEvents = (function (orig) {
+  return function (encoded) {
+    orig(encoded);
+    rmCalBack();
+    const card = document.getElementById('calCard');
+    if (!card) return;
+    const b = document.createElement('div');
+    b.id = 'calBackBar';
+    b.style.cssText = 'padding:10px 16px 0';
+    b.innerHTML = '<button style="background:none;border:none;color:var(--g);font-size:15px;font-weight:700;font-family:inherit;padding:6px 0;cursor:pointer">← 企業ページに戻る</button>';
+    b.firstChild.onclick = function () {
+      rmCalBack();
+      companyFilterValue = '';
+      const sel = document.getElementById('companyFilterSelect');
+      if (sel) { sel.value = ''; sel.classList.remove('active'); }
+      showTab('co'); showCompanyDetail(encoded);
+      window.scrollTo(0, 0);
+    };
+    card.parentNode.insertBefore(b, card);
+    window.scrollTo(0, 0);
+  };
+})(window.goToCompanyEvents);
+window.showTab = (function (orig) { return function (t, k) { rmCalBack(); return orig(t, k); }; })(window.showTab);
 function profileKey(c) { return Object.keys(COMPANY_PROFILE).find(k => c.includes(k)); }
 window.showCompanyDetail = (function (orig) {
   return function (encoded) {
