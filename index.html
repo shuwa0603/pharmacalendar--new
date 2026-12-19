@@ -3616,7 +3616,8 @@ window.renderMyTab = (function (orig) {
 .pchero.nophoto .lgchip img{height:auto;width:auto;max-height:130px;max-width:100%}
 /* 企業のページの写真は切らずに全体を出す */
 #companyDetailView .pchero:not(.nophoto):not(.art){height:auto;background:#fff}
-#companyDetailView .pchero:not(.nophoto):not(.art)>img{height:auto;object-fit:contain}
+#companyDetailView{container-type:inline-size}
+#companyDetailView .pchero:not(.nophoto):not(.art)>img{height:auto;object-fit:cover;max-height:calc(100vw * 0.5625);max-height:calc(100cqw * 0.5625)}
 </style>
 <script>
 // 企業一覧から開くときの位置を覚える／ボタンを特徴の上に並べる
