@@ -3423,37 +3423,37 @@ const COMPANY_PROFILE = {
     category: '調剤薬局', address: '東京都稲城市矢野口305-1', founded: '1982年', staff: '約490名', pharmacists: '約240名',
     area: '東京・神奈川・埼玉',
     features: ['在宅医療への取り組み', '地域密着への取り組み', '処方箋集中率の低さ'],
-    hp: 'https://tokunaga-p.jp/'
+    hp: 'https://tokunaga-p.jp/', embed: true
   },
   'akホールディングス': {
     category: '調剤薬局', address: '東京都中央区八重洲1-6-1 TOFROM YAESU TOWER 9階 911号室', founded: '2017年', staff: '1020名', pharmacists: '485名',
     area: '関東、東海、関西を中心に145店舗',
     features: ['休みが取りやすい企業(年間休日127日)', '低水準な離職率(新卒3年離職率8%)', '風通しの良い社風'],
-    hp: 'https://www.ak-holdings.co.jp/'
+    hp: 'https://www.ak-holdings.co.jp/', embed: true
   },
   'なの花薬局': {
     category: '調剤薬局', address: '〒060-0010 札幌市中央区北10条西24丁目3番地 AKKビル', founded: '1999年', staff: '約5000名', pharmacists: '約2000名',
     area: '全国',
     features: ['在宅に力を入れている', '資格取得サポート', '地域密着'],
-    hp: 'https://www.nanohana-ph.jp/lp_recruit2028/'
+    hp: 'https://www.nanohana-ph.jp/lp_recruit2028/', embed: true
   },
   'メディカルシステムネットワーク': {
     category: '調剤薬局', address: '〒060-0010 札幌市中央区北10条西24丁目3番地 AKKビル', founded: '1999年', staff: '約5000名', pharmacists: '約2000名',
     area: '全国',
     features: ['在宅に力を入れている', '資格取得サポート', '地域密着'],
-    hp: 'https://www.nanohana-ph.jp/lp_recruit2028/'
+    hp: 'https://www.nanohana-ph.jp/lp_recruit2028/', embed: true
   },
   'パンダ薬局': {
     category: '調剤薬局', address: '東京都港区浜松町1-29-10', founded: '1995年', staff: '280名', pharmacists: '180名',
     area: '東京・千葉・埼玉',
     features: ['ワークライフバランス', '充実した教育・研修制度', '多科目応需で薬剤師としての成長'],
-    hp: 'https://ym-tokyo.com/'
+    hp: 'https://ym-tokyo.com/', embed: true
   },
   'ワイエム': {
     category: '調剤薬局', address: '東京都港区浜松町1-29-10', founded: '1995年', staff: '280名', pharmacists: '180名',
     area: '東京・千葉・埼玉',
     features: ['ワークライフバランス', '充実した教育・研修制度', '多科目応需で薬剤師としての成長'],
-    hp: 'https://ym-tokyo.com/'
+    hp: 'https://ym-tokyo.com/', embed: true
   },
   'クスリのアオキ': {
     category: 'ドラッグストア', address: '石川県白山市横江町5180番地', founded: '1869年', staff: '約5000名', pharmacists: '約900名',
@@ -3472,7 +3472,7 @@ const COMPANY_PROFILE = {
 function coBack() {
   const f = window.__coFrom; window.__coFrom = null;
   if (f && f.tab) { showTab(f.tab); if (f.ev !== undefined && f.ev !== null) openDetailModal(f.ev); }
-  else showCompanyList();
+  else { showCompanyList(); const y = window.__coScroll || 0; if (y) { requestAnimationFrame(() => window.scrollTo(0, y)); setTimeout(() => window.scrollTo(0, y), 80); } }
 }
 // ホームページをアプリの中で開く（上の「戻る」でファーマカレンダーに戻れる）
 function openSite(url) {
@@ -3497,7 +3497,7 @@ window.showCompanyDetail = (function (orig) {
     const html = '<div class="cprof"><h4>特徴</h4><ul>' + p.features.map((x, i) => '<li>' + esc(x) + (p.notes && p.notes[i] ? '<span class="fnote">' + esc(p.notes[i]) + '</span>' : '') + '</li>').join('') + '</ul>'
       + '<h4>会社情報</h4><dl>' + row('業種', p.category) + row('本社', p.address) + row('創業', p.founded) + (p.established ? row('設立', p.established) : '')
       + row('従業員数', p.staff) + row('薬剤師数', p.pharmacists) + row('出店エリア', p.area) + '</dl>'
-      + (/^https?:\/\//.test(p.hp) ? '<a class="hp" href="' + esc(p.hp) + '" rel="noopener"' + (p.embed ? ' onclick="return openSite(this.href)"' : '') + '>ホームページを見る →</a>' : '') + '</div>';
+      + (/^https?:\/\//.test(p.hp) ? '<a class="hp" href="' + esc(p.hp) + '" rel="noopener"' + (p.embed ? ' onclick="return openSite(this.href)"' : ' target="_blank"') + '>ホームページを見る →</a>' : '') + '</div>';
     const el = document.getElementById('companyDetailView');
     const anchor = el.querySelector('.cd-detail') || el.querySelector('.cd-name');
     if (anchor) anchor.insertAdjacentHTML('afterend', html);
@@ -3587,6 +3587,29 @@ window.renderMyTab = (function (orig) {
     if (rows && !el.querySelector('.row-favco')) rows.insertAdjacentHTML('afterend', '<button class="row row-favco" onclick="openSub(\'favco\')"><span>お気に入りの企業</span><small>' + favCos().length + '社</small><span>›</span></button>');
   };
 })(window.renderMyTab);
+</script>
+<style>
+.co-lg{width:96px!important;height:68px!important}
+.co-card{min-height:146px}
+.co-tx{flex:1;min-width:0;overflow:hidden}
+.co-tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#companyDetailView .detail-fav{margin-left:16px}
+</style>
+<script>
+// 企業一覧から開くときの位置を覚える／ボタンを特徴の上に並べる
+window.showCompanyDetail = (function (orig) {
+  return function (encoded) {
+    const lv = document.getElementById('companyListView');
+    if (lv && lv.style.display !== 'none' && lv.offsetHeight > 0) window.__coScroll = window.scrollY;
+    orig.apply(this, arguments);
+    const v = document.getElementById('companyDetailView');
+    const prof = v.querySelector('.cprof');
+    if (!prof) return;
+    const btns = [...v.querySelectorAll('.cd-cta, .line-add')];
+    const last = btns[btns.length - 1];
+    if (last && last.nextElementSibling !== prof) last.after(prof);
+  };
+})(window.showCompanyDetail);
 </script>
 </body>
 </html>
