@@ -334,7 +334,7 @@
       border-radius:14px;padding:11px 12px;margin-bottom:8px;cursor:pointer;
     }
     .ev:last-child{margin-bottom:0}
-    .ev.is-past{opacity:1}
+    .ev.is-past{opacity:.55}
     .ev.is-past .ev-bar{background:#9CA8A0!important}
     .ev-bar{width:4px;align-self:stretch;border-radius:99px;flex-shrink:0;background:var(--pine)}
     .ev-bar.cat-drug{background:var(--drug)}
@@ -3032,7 +3032,7 @@
   function section(title, sub, list, more) {
     if (!list.length) return '';
     return `<div class="sec"><div class="sec-h"><b>${title}<small>${sub || ''}</small></b>${more ? `<a onclick="${more}">すべて見る</a>` : ''}</div>
-      <div class="hs">${headPick(spreadCo(list)).filter((e, i, a) => i === 0 || e.company !== a[i - 1].company).map((title === '新着の説明会' || title === 'オンラインで参加できる') ? (e => cardHTML(e).replace(/<span class="dl[^"]*">[^<]*<\/span>/, '')) : cardHTML).join('')}</div></div>`;
+      <div class="hs">${headPick(spreadCo(list)).map((title === '新着の説明会' || title === 'オンラインで参加できる') ? (e => cardHTML(e).replace(/<span class="dl[^"]*">[^<]*<\/span>/, '')) : cardHTML).join('')}</div></div>`;
   }
 
   // ---- 就活ガイド（短い読み物） ----
@@ -3092,10 +3092,12 @@
     // ホームには、写真のある企業の、締切が過ぎていない説明会だけを出す
     const hasPhotoCo = c => !!Object.keys(COMPANY_PHOTO).find(k => (c || '').includes(k));
     const up = up0.filter(e => hasPhotoCo(e.company) && !(e.deadline && new Date(e.deadline) < now));
-    const soonDl = up.filter(e => e.deadline && new Date(e.deadline) >= now && new Date(e.deadline) <= wk && !e.is_full);
-    const thisWeek = up.filter(e => new Date(e.date) <= wk);
+    // 企業ごとに順番に1件ずつ取り出して、いろいろな企業が並ぶようにする
+    const rr = list => { const g = new Map(); list.forEach(e => { if (!g.has(e.company)) g.set(e.company, []); g.get(e.company).push(e); }); const out = []; for (let k = 0; out.length < list.length; k++) g.forEach(a => { if (a[k]) out.push(a[k]); }); return out; };
+    const soonDl = rr(up.filter(e => e.deadline && new Date(e.deadline) >= now && new Date(e.deadline) <= wk && !e.is_full));
+    const thisWeek = rr(up.filter(e => new Date(e.date) <= wk));
     const newest = up.slice().sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).slice(0, 10);
-    const online = up.filter(e => e.format === 'online').slice(0, 10);
+    const online = rr(up.filter(e => e.format === 'online')).slice(0, 10);
     const venue = up.filter(e => e.format !== 'online').slice(0, 10);
     const drug = up.filter(e => e.category === 'drug').slice(0, 10);
     const ph = up.filter(e => (e.category || 'pharmacy') === 'pharmacy').slice(0, 10);
