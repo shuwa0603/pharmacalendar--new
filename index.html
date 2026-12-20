@@ -3193,6 +3193,7 @@
       + (evs.length ? evs.map(renderPanelCard).join('') : `<p>${empty}</p>`);
   }
   function openSub(kind, arg) {
+    if (currentTab !== 'sub') window.__subY = window.pageYOffset;
     subBack = (currentTab === 'sub') ? subBack : currentTab;
     const el = document.getElementById('viewSub');
     const up = upcoming();
@@ -3272,6 +3273,7 @@
   // ---- タブの切り替え（上書き） ----
   let tabBack = 'home', lastFind = 'cal';
   function showTab(t, keep) {
+    const prevTab = currentTab;
     if ((t === 'search' || t === 'msg') && currentTab !== 'search' && currentTab !== 'msg') tabBack = (currentTab && currentTab !== 'sub') ? currentTab : 'home';
     currentTab = t;
     const main = document.querySelector('main.cal-wrap');
@@ -3294,7 +3296,10 @@
     const navOf = { home: 'bt-home', search: 'bt-find', cal: 'bt-find', co: 'bt-find', res: 'bt-res', dm: 'bt-dm', my: 'bt-my' };
     const active = navOf[t] || (t === 'sub' ? navOf[subBack] : null);
     ['bt-home', 'bt-find', 'bt-res', 'bt-my'].forEach(b => document.getElementById(b).classList.toggle('on', b === active));
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const ry = (prevTab === 'sub' && t !== 'sub' && t === subBack && window.__subY) ? window.__subY : 0;
+    if (t !== 'sub') window.__subY = 0;
+    window.scrollTo({ top: ry, behavior: "instant" });
+    if (ry) setTimeout(() => window.scrollTo({ top: ry, behavior: "instant" }), 60);
   }
   function renderDM() {
     document.getElementById('viewMsg').innerHTML = `<h2>メッセージ</h2>
