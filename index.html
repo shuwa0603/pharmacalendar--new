@@ -1698,10 +1698,10 @@
     el.style.display = '';
     const info = getCompanyInfo(company);
     el.innerHTML = `
-      <button class="cb-back" onclick="showCompanyList()">← 企業一覧に戻る</button>
+      <button class="cb-back" onclick="showCompanyList()">${company === 'やく活' ? '← 一覧に戻る' : '← 企業一覧に戻る'}</button>
       <div class="cd-name">${company}</div>
       ${info.detail ? `<div class="cd-detail">${info.detail}</div>` : ''}
-      <button class="cd-cta" onclick="goToCompanyEvents('${encodeURIComponent(company)}')">この企業の説明会に申し込む →</button>`;
+      <button class="cd-cta" onclick="goToCompanyEvents('${encodeURIComponent(company)}')">この${company === 'やく活' ? '団体' : '企業'}の説明会に申し込む →</button>`;
     window.scrollTo(0, 0);
   }
 
@@ -2784,6 +2784,7 @@
   //            { auto: 'next' }             … 1週間以上先で、いちばん近い説明会（自動）
   // =========================================================
   const BANNERS = [
+    { label: '', title: '就活情報交換会', text: '', button: '', color: 'green', image: '/img/banner-kouryu.jpg', start: '', end: '2027-02-06', pin: true, long: true, go: { title: '就活情報交換会' } },
     { label: 'はじめて', title: '説明会って、何を聞けばいい？', text: '当日あわてないための質問の作り方', button: '読む', color: 'blue', image: '', start: '', end: '', go: { guide: 0 } },
     { label: '業界', title: '調剤薬局とドラッグストア、何が違う？', text: '働き方の違いをやさしく解説', button: '読む', color: 'green', image: '', start: '', end: '', go: { guide: 1 } },
     { label: '準備', title: 'オンライン説明会の準備チェック', text: '前日に5分で終わる確認リスト', button: '読む', color: 'orange', image: '', start: '', end: '', go: { guide: 2 } }
@@ -2804,8 +2805,16 @@
   };
   function bannerList() {
     const today = dateKey(new Date());
-    return BANNERS.filter(b => (!b.start || b.start <= today) && (!b.end || b.end >= today)).map(b => {
+    const nonPin = BANNERS.filter(b => !b.pin);
+    if (window._bnDrop === undefined) window._bnDrop = nonPin.length > 2 ? Math.floor(Math.random() * nonPin.length) : -1;
+    const dropB = window._bnDrop >= 0 ? nonPin[window._bnDrop] : null;
+    return BANNERS.filter(b => b !== dropB).filter(b => (!b.start || b.start <= today) && (!b.end || b.end >= today)).map(b => {
       const x = { ...b };
+      if (b.go.title) {
+        const ev = allEvents.find(e => !e.isPast && e.title === b.go.title);
+        if (!ev) return null;
+        x.go = { event: ev.id };
+      }
       if (b.go.auto === 'next') {
         const wk = new Date(); wk.setDate(wk.getDate() + 7);
         const up = allEvents.filter(e => !e.isPast).sort((a, c) => new Date(a.date) - new Date(c.date));
@@ -2864,12 +2873,18 @@
   let bnHold = false;
   document.addEventListener('touchstart', e => { if (e.target.closest && e.target.closest('#bnTrack')) bnHold = true; }, { passive: true });
   document.addEventListener('touchend', () => setTimeout(() => bnHold = false, 4000), { passive: true });
+  // 通常は5秒、long の付いたバナー（いま一番おしたいもの）は30秒とどまってから次へ
+  let bnLast = -1, bnSince = Date.now();
   setInterval(() => {
     const t = document.getElementById('bnTrack');
     if (!t || bnHold || currentTab !== 'home' || !t.offsetParent) return;
     const w = t.children[0].offsetWidth + 10, n = t.children.length, i = Math.round(t.scrollLeft / w);
+    if (i !== bnLast) { bnLast = i; bnSince = Date.now(); }
+    const b = bannerList()[i];
+    if (Date.now() - bnSince < (b && b.long ? 30000 : 5000) - 500) return;
+    bnSince = Date.now();
     t.scrollTo({ left: ((i + 1) % n) * w, behavior: 'smooth' });
-  }, 5000);
+  }, 1000);
 
   // =========================================================
   // お試し版：ホーム・検索・お気に入り・閲覧履歴・マイページの充実
@@ -3545,8 +3560,9 @@ window.goToCompanyEvents = (function (orig) {
     if (!card) return;
     const b = document.createElement('div');
     b.id = 'calBackBar';
+    b.dataset.co = decodeURIComponent(encoded);
     b.style.cssText = 'padding:10px 16px 0';
-    b.innerHTML = '<button style="background:none;border:none;color:var(--g);font-size:15px;font-weight:700;font-family:inherit;padding:6px 0;cursor:pointer">← 企業ページに戻る</button>';
+    b.innerHTML = '<button style="background:none;border:none;color:var(--g);font-size:15px;font-weight:700;font-family:inherit;padding:6px 0;cursor:pointer">' + (b.dataset.co === 'やく活' ? '← 団体ページに戻る' : '← 企業ページに戻る') + '</button>';
     b.firstChild.onclick = function () {
       rmCalBack();
       companyFilterValue = '';
