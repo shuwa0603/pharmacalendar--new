@@ -2986,15 +2986,26 @@
     }
     return out;
   }
-  // 同じ企業は1つの枠に2回まで。写真のある企業が2社未満のときだけ3回まで
-  function capCo(list) {
-    const n = new Set(list.map(e => e.company)).size, max = n < 2 ? 3 : 2, cnt = {};
-    return list.filter(e => (cnt[e.company] = (cnt[e.company] || 0) + 1) <= max);
+  // 各枠の最初の2枚は、全枠を通して同じ企業が2回までになるよう選ぶ（足りなければ3回まで、それでも足りなければ制限なし）
+  window._hc = {};
+  function headPick(list) {
+    const hc = window._hc, head = [], used = new Set();
+    for (const cap of [2, 3, 99]) {
+      for (let k = 0; k < list.length && head.length < 2; k++) {
+        const e = list[k];
+        if (used.has(k)) continue;
+        if ((hc[e.company] || 0) >= cap) continue;
+        if (head.length && head[head.length - 1].e.company === e.company) continue;
+        head.push({ e, k }); used.add(k); hc[e.company] = (hc[e.company] || 0) + 1;
+      }
+    }
+    const rest = list.filter((e, k) => !used.has(k));
+    return head.map(h => h.e).concat(rest);
   }
   function section(title, sub, list, more) {
     if (!list.length) return '';
     return `<div class="sec"><div class="sec-h"><b>${title}<small>${sub || ''}</small></b>${more ? `<a onclick="${more}">すべて見る</a>` : ''}</div>
-      <div class="hs">${capCo(spreadCo(list)).filter((e, i, a) => i === 0 || e.company !== a[i - 1].company).map(title === '新着の説明会' ? (e => cardHTML(e).replace(/<span class="dl calm">[^<]*<\/span>/, '')) : cardHTML).join('')}</div></div>`;
+      <div class="hs">${headPick(spreadCo(list)).filter((e, i, a) => i === 0 || e.company !== a[i - 1].company).map(title === '新着の説明会' ? (e => cardHTML(e).replace(/<span class="dl calm">[^<]*<\/span>/, '')) : cardHTML).join('')}</div></div>`;
   }
 
   // ---- 就活ガイド（短い読み物） ----
@@ -3065,6 +3076,7 @@
     const name = currentUser ? (currentUser.user_metadata?.name || '') : '';
     const resN = currentUser ? allEvents.filter(e => appliedEventIds.has(e.id) && !e.isPast).length : 0;
     const icon = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
+    window._hc = {};
     el.innerHTML = `
       <div class="hv-search" onclick="showTab('search')">${icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}会社名・キーワードで説明会をさがす</div>
       ${bannerHTML()}
