@@ -3294,7 +3294,7 @@
     const navOf = { home: 'bt-home', search: 'bt-find', cal: 'bt-find', co: 'bt-find', res: 'bt-res', dm: 'bt-dm', my: 'bt-my' };
     const active = navOf[t] || (t === 'sub' ? navOf[subBack] : null);
     ['bt-home', 'bt-find', 'bt-res', 'bt-my'].forEach(b => document.getElementById(b).classList.toggle('on', b === active));
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
   function renderDM() {
     document.getElementById('viewMsg').innerHTML = `<h2>メッセージ</h2>
@@ -3580,10 +3580,10 @@ window.goToCompanyEvents = (function (orig) {
       const sel = document.getElementById('companyFilterSelect');
       if (sel) { sel.value = ''; sel.classList.remove('active'); }
       showTab('co'); showCompanyDetail(encoded);
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
     };
     card.parentNode.insertBefore(b, card);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 })(window.goToCompanyEvents);
 window.showTab = (function (orig) { return function (t, k) { rmCalBack(); return orig(t, k); }; })(window.showTab);
