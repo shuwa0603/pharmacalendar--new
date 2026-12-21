@@ -3803,5 +3803,154 @@ window.showCompanyDetail = (function (orig) {
   setTimeout(check, 2500);
 })();
 </script>
+<script>
+// =========================================================
+// LINEでログイン（新規登録もこれで行う）
+// =========================================================
+(function () {
+  const LINE_CLIENT_ID = '2013331449';
+  const LINE_REDIRECT = 'https://www.pharmacalendar.jp/';
+  const FN_URL = SUPABASE_URL + '/functions/v1/line-login';
+  let lineTicket = null;
+
+  function callLine(payload) {
+    return fetch(FN_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': EDGE_ANON_KEY, 'Authorization': 'Bearer ' + EDGE_ANON_KEY },
+      body: JSON.stringify(payload)
+    }).then(r => r.json().catch(() => ({ error: 'bad-response' })));
+  }
+
+  window.lineLoginStart = function () {
+    const arr = new Uint8Array(16); crypto.getRandomValues(arr);
+    const state = Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    try { localStorage.setItem('pc_line_state', state); } catch (e) {}
+    const url = 'https://access.line.me/oauth2/v2.1/authorize?response_type=code'
+      + '&client_id=' + LINE_CLIENT_ID
+      + '&redirect_uri=' + encodeURIComponent(LINE_REDIRECT)
+      + '&state=' + state
+      + '&scope=' + encodeURIComponent('profile openid')
+      + '&bot_prompt=aggressive';
+    location.href = url;
+  };
+
+  // ログイン成功後の共通処理（メールログインと同じ状態にする）
+  async function finish(session) {
+    saveUserSession(session);
+    sessionToken = session.access_token;
+    currentUser = session.user;
+    fetch(SUPABASE_URL + '/rest/v1/login_events', {
+      method: 'POST',
+      headers: { 'apikey': EDGE_ANON_KEY, 'Authorization': 'Bearer ' + session.access_token, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ user_id: session.user.id })
+    }).catch(() => {});
+    updateNavForUser(session.user);
+    try { await loadMyApplications(); } catch (e) {}
+    ['login', 'signup', 'lineReg'].forEach(n => { const m = document.getElementById(n + 'Modal'); if (m) m.classList.remove('active'); });
+    renderList();
+    try { localStorage.removeItem('pc_pending_verify'); } catch (e) {}
+  }
+
+  function busy(msg) {
+    let d = document.getElementById('lineBusy');
+    if (!d) {
+      d = document.createElement('div'); d.id = 'lineBusy';
+      d.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#1A5741;text-align:center;padding:24px';
+      document.body.appendChild(d);
+    }
+    d.textContent = msg; d.style.display = 'flex';
+  }
+  function unbusy() { const d = document.getElementById('lineBusy'); if (d) d.style.display = 'none'; }
+
+  // 初回だけ出す入力画面（今の新規登録と同じ項目。入力が終わるまでアカウントは作られない）
+  function buildRegModal() {
+    if (document.getElementById('lineRegModal')) return;
+    const yearOpts = document.getElementById('signupYear') ? document.getElementById('signupYear').innerHTML : '<option value="">選択してください</option>';
+    const univOpts = '<option value="">選択してください</option>' + UNIVERSITIES.map(u => '<option value="' + u + '">' + u + '</option>').join('');
+    const m = document.createElement('div');
+    m.className = 'modal-overlay'; m.id = 'lineRegModal';
+    m.innerHTML = '<div class="modal" style="padding:14px 20px 16px">'
+      + '<button class="modal-close" onclick="closeModal(\'lineReg\')">×</button>'
+      + '<h2 style="margin-bottom:6px">はじめての方：登録</h2>'
+      + '<p>LINEで本人確認ができました。あと少し、下の情報を入力してください。</p>'
+      + '<div class="form-group"><label>お名前</label><input type="text" id="lrName" placeholder="薬学 太郎"></div>'
+      + '<div class="form-group"><label>大学名</label><select id="lrUniv">' + univOpts + '</select>'
+      + '<input type="text" id="lrUnivOther" placeholder="大学名を入力してください" style="display:none;margin-top:8px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit"></div>'
+      + '<div class="form-group"><label>卒業予定年度</label><select id="lrYear">' + yearOpts + '</select></div>'
+      + '<div class="form-group"><label>電話番号</label><input type="tel" id="lrPhone" placeholder="09012345678（ハイフンなし）"></div>'
+      + '<label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;margin:6px 0 4px"><input type="checkbox" id="lrAgree" style="margin-top:2px"><span><a href="#" onclick="openPrivacyModal();return false" style="color:var(--pine)">プライバシーポリシー</a>に同意します</span></label>'
+      + '<div class="form-error" id="lrError" style="white-space:pre-line"></div>'
+      + '<button class="btn btn-primary" id="lrBtn" style="width:100%;padding:12px;font-size:14px;margin-top:8px" onclick="lineRegSubmit()">登録する</button>'
+      + '</div>';
+    document.body.appendChild(m);
+    document.getElementById('lrUniv').addEventListener('change', e => {
+      document.getElementById('lrUnivOther').style.display = e.target.value === 'その他' ? 'block' : 'none';
+    });
+  }
+
+  window.lineRegSubmit = async function () {
+    const g = id => document.getElementById(id);
+    const err = g('lrError'); err.style.display = 'none';
+    const name = g('lrName').value.trim();
+    const us = g('lrUniv').value;
+    const univ = us === 'その他' ? g('lrUnivOther').value.trim() : us;
+    const year = g('lrYear').value;
+    const phone = g('lrPhone').value.trim();
+    const missing = [];
+    if (!name) missing.push('お名前');
+    if (!univ) missing.push('大学名');
+    if (!year) missing.push('卒業予定年度');
+    if (!phone) missing.push('電話番号');
+    if (missing.length) { err.textContent = '未入力の項目があります：' + missing.join('、'); err.style.display = 'block'; return; }
+    if (!/^0\d{9,10}$/.test(phone)) { err.textContent = '電話番号はハイフンなしの数字で入力してください（例：09012345678）'; err.style.display = 'block'; return; }
+    if (!g('lrAgree').checked) { err.textContent = 'プライバシーポリシーへの同意にチェックを入れてください'; err.style.display = 'block'; return; }
+    const btn = g('lrBtn'); btn.disabled = true; btn.textContent = '登録中…';
+    const r = await callLine({ action: 'register', ticket: lineTicket, name, university: univ, year, phone });
+    btn.disabled = false; btn.textContent = '登録する';
+    if (r.session) { await finish(r.session); return; }
+    err.textContent = r.error === 'ticket' ? '時間が過ぎました。もう一度「LINEでログイン」からやり直してください。'
+      : r.error === 'exists' ? 'すでに登録されています。「LINEでログイン」からログインしてください。'
+      : '登録に失敗しました。もう一度お試しください。';
+    err.style.display = 'block';
+  };
+
+  // LINEから戻ってきたとき
+  async function handleReturn() {
+    const q = new URLSearchParams(location.search);
+    const code = q.get('code'), state = q.get('state');
+    if (!code || !state) return;
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    let saved = null; try { saved = localStorage.getItem('pc_line_state'); localStorage.removeItem('pc_line_state'); } catch (e) {}
+    if (!saved || saved !== state) { alert('LINEログインをやり直してください。（このアプリ・このブラウザから「LINEでログイン」を押してください）'); return; }
+    busy('LINEでログインしています…');
+    await new Promise(r => setTimeout(r, 1200));
+    const r = await callLine({ action: 'exchange', code, redirect_uri: LINE_REDIRECT });
+    unbusy();
+    if (r.session) { await finish(r.session); return; }
+    if (r.needs_profile) {
+      lineTicket = r.ticket; buildRegModal();
+      const n = document.getElementById('lrName'); if (n && !n.value) n.value = r.name || '';
+      openModal('lineReg'); return;
+    }
+    alert('LINEログインに失敗しました。もう一度お試しください。');
+  }
+
+  // 「LINEでログイン」ボタンを、ログイン・新規登録の画面の上に置く
+  function addButtons() {
+    ['login', 'signup'].forEach(n => {
+      const m = document.getElementById(n + 'Modal'); if (!m || m.querySelector('.line-btn')) return;
+      const p = m.querySelector('.modal > p'); if (!p) return;
+      const box = document.createElement('div');
+      box.innerHTML = '<button type="button" class="line-btn" onclick="lineLoginStart()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#06C755;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin:6px 0 4px">LINEでログイン・新規登録</button>'
+        + '<div style="text-align:center;font-size:12px;color:#888;margin:8px 0 10px">または メールアドレスで</div>';
+      p.insertAdjacentElement('afterend', box);
+    });
+  }
+  // テスト中：?line=1 を付けて開いた端末にだけボタンを出す（LINE側を「公開」にしたら、この条件を外す）
+  try { if (new URLSearchParams(location.search).get('line') === '1') localStorage.setItem('pc_line_ok', '1'); } catch (e) {}
+  if (localStorage.getItem('pc_line_ok') === '1') addButtons();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', handleReturn); else handleReturn();
+})();
+</script>
 </body>
 </html>
