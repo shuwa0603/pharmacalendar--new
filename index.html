@@ -3869,7 +3869,6 @@ window.showCompanyDetail = (function (orig) {
   function buildRegModal() {
     if (document.getElementById('lineRegModal')) return;
     const yearOpts = document.getElementById('signupYear') ? document.getElementById('signupYear').innerHTML : '<option value="">選択してください</option>';
-    const univOpts = '<option value="">選択してください</option>' + UNIVERSITIES.map(u => '<option value="' + u + '">' + u + '</option>').join('');
     const m = document.createElement('div');
     m.className = 'modal-overlay'; m.id = 'lineRegModal';
     m.innerHTML = '<div class="modal" style="padding:14px 20px 16px">'
@@ -3877,7 +3876,7 @@ window.showCompanyDetail = (function (orig) {
       + '<h2 style="margin-bottom:6px">はじめての方：登録</h2>'
       + '<p>LINEで本人確認ができました。あと少し、下の情報を入力してください。</p>'
       + '<div class="form-group"><label>氏名</label><input type="text" id="lrName" placeholder="薬学 太郎"></div>'
-      + '<div class="form-group"><label>大学名</label><select id="lrUniv">' + univOpts + '</select>'
+      + '<div class="form-group"><label>大学名</label><div class="univ-search-wrap"><input type="text" id="lrUnivInput" placeholder="大学名を検索する" autocomplete="off" oninput="lrUnivList()" onfocus="lrUnivList()" onblur="setTimeout(function(){var d=document.getElementById(\'lrUnivDrop\');if(d)d.style.display=\'none\'},150)"><div class="univ-dropdown" id="lrUnivDrop"></div></div><input type="hidden" id="lrUniv">'
       + '<input type="text" id="lrUnivOther" placeholder="大学名を入力してください" style="display:none;margin-top:8px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit"></div>'
       + '<div class="form-group"><label>卒業予定年度</label><select id="lrYear">' + yearOpts + '</select></div>'
       + '<div class="form-group"><label>電話番号</label><input type="tel" id="lrPhone" placeholder="09012345678（ハイフンなし）"></div>'
@@ -3887,9 +3886,7 @@ window.showCompanyDetail = (function (orig) {
       + '<button class="btn btn-primary" id="lrBtn" style="width:100%;padding:12px;font-size:14px;margin-top:8px" onclick="lineRegSubmit()">登録する</button>'
       + '</div>';
     document.body.appendChild(m);
-    document.getElementById('lrUniv').addEventListener('change', e => {
-      document.getElementById('lrUnivOther').style.display = e.target.value === 'その他' ? 'block' : 'none';
-    });
+
   }
 
   // 途中でやめようとしたときの警告
@@ -3904,25 +3901,53 @@ window.showCompanyDetail = (function (orig) {
     const box = m.querySelector('.modal'); box.style.position = 'relative'; box.appendChild(w);
   };
 
+  window.lrUnivList = function () {
+    const q = document.getElementById('lrUnivInput').value;
+    const list = q ? UNIVERSITIES.filter(u => u.includes(q)) : UNIVERSITIES;
+    const dd = document.getElementById('lrUnivDrop');
+    dd.innerHTML = list.map(u => '<div class="univ-option" onmousedown="lrUnivPick(\'' + u + '\')">' + u + '</div>').join('');
+    dd.style.display = list.length ? 'block' : 'none';
+  };
+  window.lrUnivPick = function (name) {
+    document.getElementById('lrUnivInput').value = name;
+    document.getElementById('lrUniv').value = name;
+    document.getElementById('lrUnivDrop').style.display = 'none';
+    document.getElementById('lrUnivOther').style.display = name === 'その他' ? 'block' : 'none';
+  };
+
   window.lineRegSubmit = async function () {
     const g = id => document.getElementById(id);
     const err = g('lrError'); err.style.display = 'none';
-    const name = g('lrName').value.trim();
+    // 手入力でも、用意した大学名と一字一句同じなら選んだことにする
+    const typed = g('lrUnivInput').value.trim();
+    if (UNIVERSITIES.includes(typed)) { g('lrUniv').value = typed; g('lrUnivOther').style.display = typed === 'その他' ? 'block' : 'none'; }
+    else if (g('lrUniv').value !== typed) g('lrUniv').value = '';
     const us = g('lrUniv').value;
+    const name = g('lrName').value.trim();
     const univ = us === 'その他' ? g('lrUnivOther').value.trim() : us;
     const year = g('lrYear').value;
     const phone = g('lrPhone').value.trim();
     const email = g('lrEmail').value.trim();
-    const missing = [];
-    if (!name) missing.push('氏名');
-    if (!univ) missing.push('大学名');
-    if (!year) missing.push('卒業予定年度');
-    if (!phone) missing.push('電話番号');
-    if (!email) missing.push('メールアドレス');
-    if (missing.length) { err.textContent = '未入力の項目があります：' + missing.join('、'); err.style.display = 'block'; return; }
-    if (!/^0\d{9,10}$/.test(phone)) { err.textContent = '電話番号はハイフンなしの数字で入力してください（例：09012345678）'; err.style.display = 'block'; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'メールアドレスの形が正しくありません（例：example@pharm.ac.jp）'; err.style.display = 'block'; return; }
-    if (!g('lrAgree').checked) { err.textContent = 'プライバシーポリシーへの同意にチェックを入れてください'; err.style.display = 'block'; return; }
+    // 不備のある欄を赤くして、どこが悪いか書く
+    ['lrName', 'lrUnivInput', 'lrUnivOther', 'lrYear', 'lrPhone', 'lrEmail'].forEach(id => { g(id).style.borderColor = ''; });
+    const bad = [], fields = [];
+    const mark = (label, id, msg) => { bad.push(msg || label); fields.push(id); };
+    if (!name) mark('氏名', 'lrName', '氏名：入力してください');
+    if (!univ) mark('大学名', us === 'その他' ? 'lrUnivOther' : 'lrUnivInput', typed && us !== 'その他' ? '大学名：一覧にない名前です。入力ではなく、候補の一覧から選んでください' : '大学名：候補の一覧から選んでください');
+    if (!year) mark('卒業予定年度', 'lrYear', '卒業予定年度：選んでください');
+    if (!phone) mark('電話番号', 'lrPhone', '電話番号：入力してください');
+    else if (!/^0\d{9,10}$/.test(phone)) mark('電話番号', 'lrPhone', '電話番号：ハイフンなしの数字で入力してください（例：09012345678）');
+    if (!email) mark('メールアドレス', 'lrEmail', 'メールアドレス：入力してください');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) mark('メールアドレス', 'lrEmail', 'メールアドレス：形が正しくありません（例：example@pharm.ac.jp）');
+    if (!g('lrAgree').checked) bad.push('プライバシーポリシー：同意にチェックを入れてください');
+    if (bad.length) {
+      fields.forEach(id => { g(id).style.borderColor = '#dc2626'; });
+      err.style.whiteSpace = 'pre-line';
+      err.textContent = '入力に不備があります\n・' + bad.join('\n・');
+      err.style.display = 'block';
+      const first = fields.length ? g(fields[0]) : null; if (first && first.scrollIntoView) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
     const btn = g('lrBtn'); btn.disabled = true; btn.textContent = '登録中…';
     const r = await callLine({ action: 'register', ticket: lineTicket, name, university: univ, year, phone, email });
     btn.disabled = false; btn.textContent = '登録する';
