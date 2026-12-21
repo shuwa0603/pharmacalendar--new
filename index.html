@@ -1671,7 +1671,7 @@
 
   // 掲載企業を五十音順で
   // 企業一覧・企業詳細に出さない団体（イベントのみ掲載）
-  const HIDE_COMPANY_PAGE = ['やく活'];
+  const HIDE_COMPANY_PAGE = ['やく活', '薬かつ'];
   function companyOrderList() {
     return [...new Set(allEvents.map(e => e.company))]
       .filter(c => !HIDE_COMPANY_PAGE.includes(c))
@@ -2791,7 +2791,7 @@
   //            { auto: 'next' }             … 1週間以上先で、いちばん近い説明会（自動）
   // =========================================================
   const BANNERS = [
-    { label: '', title: '就活情報交換会', text: '', button: '', color: 'green', image: '/img/banner-kouryu.jpg', start: '', end: '2027-02-06', pin: true, long: true, go: { title: '就活情報交換会' } },
+    { label: '', title: '就活情報交換会・先輩交流会', text: '', button: '', color: 'green', image: '/img/banner-yakukatsu.webp', start: '', end: '2027-02-06', pin: true, long: true, go: { title: '就活情報交換会・先輩交流会' } },
     { label: 'はじめて', title: '説明会って、何を聞けばいい？', text: '当日あわてないための質問の作り方', button: '読む', color: 'blue', image: '', start: '', end: '', go: { guide: 0 } },
     { label: '業界', title: '調剤薬局とドラッグストア、何が違う？', text: '働き方の違いをやさしく解説', button: '読む', color: 'green', image: '', start: '', end: '', go: { guide: 1 } },
     { label: '準備', title: 'オンライン説明会の準備チェック', text: '前日に5分で終わる確認リスト', button: '読む', color: 'orange', image: '', start: '', end: '', go: { guide: 2 } }
