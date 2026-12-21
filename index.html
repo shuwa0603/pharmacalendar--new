@@ -1670,8 +1670,11 @@
   }
 
   // 掲載企業を五十音順で
+  // 企業一覧・企業詳細に出さない団体（イベントのみ掲載）
+  const HIDE_COMPANY_PAGE = ['やく活'];
   function companyOrderList() {
     return [...new Set(allEvents.map(e => e.company))]
+      .filter(c => !HIDE_COMPANY_PAGE.includes(c))
       .sort((a, b) => (COMPANY_KANA[a] || a).localeCompare(COMPANY_KANA[b] || b, 'ja'));
   }
   function companyEventCount(company) {
@@ -3411,7 +3414,7 @@
       if (ev0) document.getElementById('detailTitle').insertAdjacentHTML('beforebegin', '<div id="detailHero">' + heroHTML(ev0.company, ev0.category) + '</div>');
       document.getElementById('detailLine')?.remove();
       const dcEl = document.getElementById('detailCompany');
-      if (ev0 && dcEl && !dcEl.querySelector('.to-co')) {
+      if (ev0 && dcEl && !dcEl.querySelector('.to-co') && !HIDE_COMPANY_PAGE.includes(ev0.company)) {
         dcEl.insertAdjacentHTML('beforeend', ' <span class="to-co" style="font-weight:400;color:var(--g);white-space:nowrap">企業詳細 ›</span>');
         dcEl.style.cursor = 'pointer';
         const goCo = () => { window.__coFromNext = { tab: (typeof currentTab !== 'undefined' ? currentTab : 'home'), ev: id }; closeModal('detail'); showTab('co'); showCompanyDetail(encodeURIComponent(ev0.company)); };
