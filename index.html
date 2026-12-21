@@ -3975,6 +3975,29 @@ window.showCompanyDetail = (function (orig) {
   };
 
   // LINEから戻ってきたとき
+  // 新規登録の画面に「LINE連携できました」の案内を出す
+  function showLineNote() {
+    const m = document.getElementById('signupModal'); if (!m || m.querySelector('#lineNote')) return;
+    const p = m.querySelector('.modal > p'); if (!p) return;
+    const d = document.createElement('div'); d.id = 'lineNote';
+    d.style.cssText = 'background:#e8f5ef;color:#1A5741;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin:8px 0 10px;line-height:1.5';
+    d.textContent = '✓ LINEとの連携ができました。続けて、アカウント情報を入力してください。';
+    p.insertAdjacentElement('afterend', d);
+  }
+  // ログインできたら、保存してあるLINEをそのアカウントにつなぐ
+  let linking = false;
+  async function tryLink() {
+    if (linking || !sessionToken) return;
+    let t = null; try { t = localStorage.getItem('pc_line_ticket'); } catch (e) {}
+    if (!t) return;
+    linking = true;
+    const r = await callLine({ action: 'link', ticket: t, access_token: sessionToken });
+    linking = false;
+    if (r.ok) { try { localStorage.removeItem('pc_line_ticket'); } catch (e) {} alert('LINEとの連携が完了しました。'); }
+    else if (r.error === 'ticket' || r.error === 'exists') { try { localStorage.removeItem('pc_line_ticket'); } catch (e) {} }
+  }
+  setInterval(tryLink, 1500);
+
   async function handleReturn() {
     const q = new URLSearchParams(location.search);
     const code = q.get('code'), state = q.get('state');
@@ -3988,9 +4011,10 @@ window.showCompanyDetail = (function (orig) {
     unbusy();
     if (r.session) { await finish(r.session); return; }
     if (r.needs_profile) {
-      lineTicket = r.ticket; buildRegModal();
-      const n = document.getElementById('lrName'); if (n) n.value = '';
-      openModal('lineReg'); return;
+      // LINEとの連携はできた → 続けて、いつもの新規登録（メール認証つき）へ
+      try { localStorage.setItem('pc_line_ticket', r.ticket); } catch (e) {}
+      showLineNote();
+      openModal('signup'); return;
     }
     alert('LINEログインに失敗しました。もう一度お試しください。');
   }
