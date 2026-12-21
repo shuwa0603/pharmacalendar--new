@@ -846,6 +846,7 @@
 </style>
 </head>
 <body>
+<script>window.__verifyLanding = /type=(signup|invite|email_change)/.test(location.hash);</script>
 
 <header>
   <div class="header-inner">
@@ -2549,7 +2550,8 @@
     } else {
       pendingSignupData = null;
       closeModal('signupAgree');
-      alert('確認メールを送信しました。メールをご確認の上、ログインしてください。');
+      try { localStorage.setItem('pc_pending_verify', JSON.stringify({ e: email, t: Date.now() })); } catch (e) {}
+      alert('確認メールを送信しました。メールの認証リンクを押したあと、このアプリに戻ってログインしてください。');
     }
   }
 
@@ -3765,6 +3767,41 @@ window.showCompanyDetail = (function (orig) {
     if (last && last.nextElementSibling !== prof) last.after(prof);
   };
 })(window.showCompanyDetail);
+</script>
+<script>
+(function () {
+  // 確認メールのリンクから開いたとき：ブラウザには「認証完了・アプリでログイン」を大きく出す
+  function showDone() {
+    const d = document.createElement('div');
+    d.id = 'verifyDone';
+    d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;font-family:inherit';
+    d.innerHTML = '<div style="width:84px;height:84px;border-radius:50%;background:#1A5741;color:#fff;font-size:48px;line-height:84px;margin-bottom:24px">✓</div>'
+      + '<div style="font-size:26px;font-weight:800;color:#1B2A24;margin-bottom:16px">認証が完了しました</div>'
+      + '<div style="font-size:20px;font-weight:700;color:#1A5741;line-height:1.6">アプリでログインを<br>行ってください</div>'
+      + '<div style="margin-top:28px;font-size:13px;color:#666;line-height:1.7">この画面を閉じて、<br>ファーマカレンダーのアプリに戻ってください。</div>';
+    document.body.appendChild(d);
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
+  if (window.__verifyLanding) {
+    if (document.body) showDone(); else document.addEventListener('DOMContentLoaded', showDone);
+    try { localStorage.removeItem('pc_pending_verify'); } catch (e) {}
+    return;
+  }
+  // アプリに戻ってきたとき：登録直後で未ログインなら、ログイン画面をすぐ出す
+  function check() {
+    let v = null;
+    try { v = JSON.parse(localStorage.getItem('pc_pending_verify') || 'null'); } catch (e) {}
+    if (!v) return;
+    if (sessionToken) { try { localStorage.removeItem('pc_pending_verify'); } catch (e) {} return; }
+    if (Date.now() - v.t > 3 * 86400000) { try { localStorage.removeItem('pc_pending_verify'); } catch (e) {} return; }
+    if (document.querySelector('.modal-overlay.active')) return;
+    const em = document.getElementById('loginEmail'); if (em && !em.value) em.value = v.e || '';
+    openModal('login');
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(check, 600); });
+  window.addEventListener('pageshow', () => setTimeout(check, 1500));
+  setTimeout(check, 2500);
+})();
 </script>
 </body>
 </html>
