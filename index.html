@@ -1004,7 +1004,7 @@
     <h2 style="margin-bottom:6px">新規登録</h2>
     <p>薬学生専用の就活サービス</p>
     <div class="form-group">
-      <label>お名前</label>
+      <label>氏名</label>
       <input type="text" id="signupName" placeholder="薬学 太郎">
     </div>
     <div class="form-group">
@@ -1082,7 +1082,7 @@
     <h2>アカウント情報を変更</h2>
     <p>登録内容を編集できます</p>
     <div class="form-group">
-      <label>お名前</label>
+      <label>氏名</label>
       <input type="text" id="editProfileName" placeholder="薬学 太郎">
     </div>
     <div class="form-group">
@@ -1134,7 +1134,7 @@
     <div class="withdraw-warning">
       退会すると、このアカウントに登録されている以下の個人情報がすべて削除されます。
       <ul>
-        <li>お名前・大学名・卒業予定年度・電話番号などの登録情報</li>
+        <li>氏名・大学名・卒業予定年度・電話番号などの登録情報</li>
         <li>これまでの説明会への申し込み履歴</li>
         <li>ログインアカウント自体（同じメールアドレスでのログインができなくなります）</li>
       </ul>
@@ -2479,7 +2479,7 @@
     errEl.style.display = 'none';
 
     const missing = [];
-    if (!name) missing.push('お名前');
+    if (!name) missing.push('氏名');
     if (!univ) missing.push('大学名');
     if (!year) missing.push('卒業予定年度');
     if (!phone) missing.push('電話番号');
@@ -3263,7 +3263,7 @@
     } else if (kind === 'profile') {
       const u = currentUser, md = u?.user_metadata || {};
       html = `<button class="subback" onclick="showTab('${subBack}')">← もどる</button><h2>プロフィール</h2>`
-        + (u ? `<div class="tog"><span>お名前</span><span>${esc(md.name || '未登録')}</span></div>
+        + (u ? `<div class="tog"><span>氏名</span><span>${esc(md.name || '未登録')}</span></div>
           <div class="tog"><span>メールアドレス</span><span style="font-size:13px">${esc(u.email || '')}</span></div>
           <button class="row" onclick="openEditProfileModal()"><span>登録内容を変更する</span><span>›</span></button>`
           : `<p>ログインすると、登録した内容が表示されます。</p><button class="bigbtn" onclick="openModal('login')">ログインする</button>`);
@@ -3876,7 +3876,7 @@ window.showCompanyDetail = (function (orig) {
       + '<button class="modal-close" onclick="lineRegClose()">×</button>'
       + '<h2 style="margin-bottom:6px">はじめての方：登録</h2>'
       + '<p>LINEで本人確認ができました。あと少し、下の情報を入力してください。</p>'
-      + '<div class="form-group"><label>お名前</label><input type="text" id="lrName" placeholder="薬学 太郎"></div>'
+      + '<div class="form-group"><label>氏名</label><input type="text" id="lrName" placeholder="薬学 太郎"></div>'
       + '<div class="form-group"><label>大学名</label><select id="lrUniv">' + univOpts + '</select>'
       + '<input type="text" id="lrUnivOther" placeholder="大学名を入力してください" style="display:none;margin-top:8px;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:16px;font-family:inherit"></div>'
       + '<div class="form-group"><label>卒業予定年度</label><select id="lrYear">' + yearOpts + '</select></div>'
@@ -3912,7 +3912,7 @@ window.showCompanyDetail = (function (orig) {
     const year = g('lrYear').value;
     const phone = g('lrPhone').value.trim();
     const missing = [];
-    if (!name) missing.push('お名前');
+    if (!name) missing.push('氏名');
     if (!univ) missing.push('大学名');
     if (!year) missing.push('卒業予定年度');
     if (!phone) missing.push('電話番号');
