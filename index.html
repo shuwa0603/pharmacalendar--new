@@ -3873,7 +3873,7 @@ window.showCompanyDetail = (function (orig) {
     const m = document.createElement('div');
     m.className = 'modal-overlay'; m.id = 'lineRegModal';
     m.innerHTML = '<div class="modal" style="padding:14px 20px 16px">'
-      + '<button class="modal-close" onclick="closeModal(\'lineReg\')">×</button>'
+      + '<button class="modal-close" onclick="lineRegClose()">×</button>'
       + '<h2 style="margin-bottom:6px">はじめての方：登録</h2>'
       + '<p>LINEで本人確認ができました。あと少し、下の情報を入力してください。</p>'
       + '<div class="form-group"><label>お名前</label><input type="text" id="lrName" placeholder="薬学 太郎"></div>'
@@ -3890,6 +3890,18 @@ window.showCompanyDetail = (function (orig) {
       document.getElementById('lrUnivOther').style.display = e.target.value === 'その他' ? 'block' : 'none';
     });
   }
+
+  // 途中でやめようとしたときの警告
+  window.lineRegClose = function () {
+    const m = document.getElementById('lineRegModal'); if (!m || m.querySelector('#lrWarn')) return;
+    const w = document.createElement('div'); w.id = 'lrWarn';
+    w.style.cssText = 'position:absolute;inset:0;background:rgba(255,255,255,.97);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;z-index:5';
+    w.innerHTML = '<div style="font-size:18px;font-weight:800;color:#C0392B;margin-bottom:12px">まだアカウントは作成されていません</div>'
+      + '<div style="font-size:14px;color:#444;line-height:1.7;margin-bottom:20px">ここでやめると、登録は完了せず、<br>アカウントは作られません。</div>'
+      + '<button type="button" onclick="document.getElementById(\'lrWarn\').remove()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#1A5741;color:#fff;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;margin-bottom:10px">入力を続ける</button>'
+      + '<button type="button" onclick="location.href=\'/\'" style="background:none;border:none;color:#888;font-size:13px;text-decoration:underline;font-family:inherit;cursor:pointer">登録せずにやめる</button>';
+    const box = m.querySelector('.modal'); box.style.position = 'relative'; box.appendChild(w);
+  };
 
   window.lineRegSubmit = async function () {
     const g = id => document.getElementById(id);
@@ -3932,7 +3944,7 @@ window.showCompanyDetail = (function (orig) {
     if (r.session) { await finish(r.session); return; }
     if (r.needs_profile) {
       lineTicket = r.ticket; buildRegModal();
-      const n = document.getElementById('lrName'); if (n && !n.value) n.value = r.name || '';
+      const n = document.getElementById('lrName'); if (n) n.value = '';
       openModal('lineReg'); return;
     }
     alert('LINEログインに失敗しました。もう一度お試しください。');
