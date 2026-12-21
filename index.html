@@ -1021,12 +1021,12 @@
       <label>卒業予定年度</label>
       <select id="signupYear">
         <option value="">選択してください</option>
-        <option value="2026">2026年3月卒業予定</option>
-        <option value="2027">2027年3月卒業予定</option>
-        <option value="2028">2028年3月卒業予定</option>
-        <option value="2029">2029年3月卒業予定</option>
-        <option value="2030">2030年3月卒業予定</option>
-        <option value="2031">2031年3月卒業予定</option>
+        <option value="2026">2026年3月卒業予定（現5年生）</option>
+        <option value="2027">2027年3月卒業予定（現4年生）</option>
+        <option value="2028">2028年3月卒業予定（現3年生）</option>
+        <option value="2029">2029年3月卒業予定（現2年生）</option>
+        <option value="2030">2030年3月卒業予定（現1年生）</option>
+        <option value="2031">2031年3月卒業予定（入学予定）</option>
       </select>
     </div>
     <div class="form-group">
@@ -1099,12 +1099,12 @@
       <label>卒業予定年度</label>
       <select id="editProfileYear">
         <option value="">選択してください</option>
-        <option value="2026">2026年3月卒業予定</option>
-        <option value="2027">2027年3月卒業予定</option>
-        <option value="2028">2028年3月卒業予定</option>
-        <option value="2029">2029年3月卒業予定</option>
-        <option value="2030">2030年3月卒業予定</option>
-        <option value="2031">2031年3月卒業予定</option>
+        <option value="2026">2026年3月卒業予定（現5年生）</option>
+        <option value="2027">2027年3月卒業予定（現4年生）</option>
+        <option value="2028">2028年3月卒業予定（現3年生）</option>
+        <option value="2029">2029年3月卒業予定（現2年生）</option>
+        <option value="2030">2030年3月卒業予定（現1年生）</option>
+        <option value="2031">2031年3月卒業予定（入学予定）</option>
       </select>
     </div>
     <div class="form-group">
@@ -3928,24 +3928,38 @@ window.showCompanyDetail = (function (orig) {
     const year = g('lrYear').value;
     const phone = g('lrPhone').value.trim();
     const email = g('lrEmail').value.trim();
-    // 不備のある欄を赤くして、どこが悪いか書く
+    // 不備のある欄を赤くして、その欄の下に理由を書く
+    document.querySelectorAll('.lr-fe').forEach(e => e.remove());
     ['lrName', 'lrUnivInput', 'lrUnivOther', 'lrYear', 'lrPhone', 'lrEmail'].forEach(id => { g(id).style.borderColor = ''; });
-    const bad = [], fields = [];
-    const mark = (label, id, msg) => { bad.push(msg || label); fields.push(id); };
-    if (!name) mark('氏名', 'lrName', '氏名：入力してください');
-    if (!univ) mark('大学名', us === 'その他' ? 'lrUnivOther' : 'lrUnivInput', typed && us !== 'その他' ? '大学名：一覧にない名前です。入力ではなく、候補の一覧から選んでください' : '大学名：候補の一覧から選んでください');
-    if (!year) mark('卒業予定年度', 'lrYear', '卒業予定年度：選んでください');
-    if (!phone) mark('電話番号', 'lrPhone', '電話番号：入力してください');
-    else if (!/^0\d{9,10}$/.test(phone)) mark('電話番号', 'lrPhone', '電話番号：ハイフンなしの数字で入力してください（例：09012345678）');
-    if (!email) mark('メールアドレス', 'lrEmail', 'メールアドレス：入力してください');
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) mark('メールアドレス', 'lrEmail', 'メールアドレス：形が正しくありません（例：example@pharm.ac.jp）');
-    if (!g('lrAgree').checked) bad.push('プライバシーポリシー：同意にチェックを入れてください');
-    if (bad.length) {
-      fields.forEach(id => { g(id).style.borderColor = '#dc2626'; });
-      err.style.whiteSpace = 'pre-line';
-      err.textContent = '入力に不備があります\n・' + bad.join('\n・');
-      err.style.display = 'block';
-      const first = fields.length ? g(fields[0]) : null; if (first && first.scrollIntoView) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    let firstBad = null;
+    const mark = (id, msg) => {
+      const el = g(id); el.style.borderColor = '#dc2626';
+      const d = document.createElement('div'); d.className = 'lr-fe'; d.textContent = msg;
+      d.style.cssText = 'color:#dc2626;font-size:13px;margin-top:6px;line-height:1.5';
+      const host = id === 'lrUnivInput' ? el.closest('.univ-search-wrap') : el;
+      host.insertAdjacentElement('afterend', d);
+      if (!firstBad) firstBad = el;
+    };
+    if (!name) mark('lrName', '氏名を入力してください');
+    if (!univ) {
+      if (us === 'その他') mark('lrUnivOther', '大学名を入力してください');
+      else mark('lrUnivInput', typed ? '一覧にない名前です。入力ではなく、候補の一覧から選んでください' : '大学名を、候補の一覧から選んでください');
+    }
+    if (!year) mark('lrYear', '卒業予定年度を選んでください');
+    if (!phone) mark('lrPhone', '電話番号を入力してください');
+    else if (!/^0\d{9,10}$/.test(phone)) mark('lrPhone', 'ハイフンなしの数字で入力してください（例：09012345678）');
+    if (!email) mark('lrEmail', 'メールアドレスを入力してください');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) mark('lrEmail', 'メールアドレスの形が正しくありません（例：example@pharm.ac.jp）');
+    const agreeBad = !g('lrAgree').checked;
+    if (agreeBad) {
+      const d = document.createElement('div'); d.className = 'lr-fe'; d.textContent = 'プライバシーポリシーへの同意にチェックを入れてください';
+      d.style.cssText = 'color:#dc2626;font-size:13px;margin-top:6px;line-height:1.5';
+      g('lrAgree').closest('label, div').insertAdjacentElement('afterend', d);
+      if (!firstBad) firstBad = g('lrAgree');
+    }
+    if (firstBad) {
+      err.style.whiteSpace = 'pre-line'; err.textContent = '赤く表示された項目を直してください'; err.style.display = 'block';
+      if (firstBad.scrollIntoView) firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
     const btn = g('lrBtn'); btn.disabled = true; btn.textContent = '登録中…';
