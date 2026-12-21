@@ -3948,7 +3948,7 @@ window.showCompanyDetail = (function (orig) {
   }
 
   // ---------- 入口画面（未ログインで開いたとき）と、新規登録の2択 ----------
-  const lineOn = () => { try { return localStorage.getItem('pc_line_ok') === '1'; } catch (e) { return false; } };
+  const lineOn = () => true;   // 一般公開前のテスト中：全員にLINEの選択肢を出す（LINE側が開発中の間は、管理者以外はLINE側でエラーになる）
   window.startSignup2 = function () {
     // LINE登録が使えるときだけ2択を出す（それ以外は、いつものメール登録へ）
     if (!lineOn()) { openModal('signup'); return; }
@@ -3990,7 +3990,7 @@ window.showCompanyDetail = (function (orig) {
   if (document.body) buildGate(); else document.addEventListener('DOMContentLoaded', buildGate);
   // テスト中：?line=1 を付けて開いた端末にだけボタンを出す（LINE側を「公開」にしたら、この条件を外す）
   try { if (new URLSearchParams(location.search).get('line') === '1') localStorage.setItem('pc_line_ok', '1'); } catch (e) {}
-  if (localStorage.getItem('pc_line_ok') === '1') addButtons();
+  addButtons();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', handleReturn); else handleReturn();
 })();
 </script>
