@@ -3411,7 +3411,7 @@
       orig(id);
       const ev0 = (typeof eventsById !== 'undefined' && eventsById[id]) || allEvents.find(x => String(x.id) === String(id));
       document.getElementById('detailHero')?.remove();
-      if (ev0) document.getElementById('detailTitle').insertAdjacentHTML('beforebegin', '<div id="detailHero">' + heroHTML(ev0.company, ev0.category) + '</div>');
+      if (ev0) document.getElementById('detailTitle').insertAdjacentHTML('beforebegin', '<div id="detailHero">' + (ev0.title === '就活情報交換会・先輩交流会' ? '<img src="/img/banner-yakukatsu.webp" alt="" style="display:block;width:100%;height:auto;border-radius:12px">' : heroHTML(ev0.company, ev0.category)) + '</div>');
       document.getElementById('detailLine')?.remove();
       const dcEl = document.getElementById('detailCompany');
       if (ev0 && dcEl && !dcEl.querySelector('.to-co') && !HIDE_COMPANY_PAGE.includes(ev0.company)) {
