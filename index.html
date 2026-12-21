@@ -2854,7 +2854,7 @@
   function bannerHTML() {
     const bs = bannerList();
     if (!bs.length) return '';
-    return `<div class="bn-wrap"><div class="bn" id="bnTrack" onscroll="bannerDots()">${bs.map((b, i) => {
+    return `<div class="bn-wrap"><div class="bn" id="bnTrack" onscroll="bannerDots()">${(() => { const items = bs.map((b, i) => {
       if (b.image) return `<div class="bn-item img" style="background-image:url('${b.image}')" onclick="bannerGo(${i})" aria-label="${esc(b.title)}"></div>`;
       const c = BN_COLOR[b.color] || BN_COLOR.green;
       return `<div class="bn-item" style="--c1:${c.c1};--c2:${c.c2};--c3:${c.c3}" onclick="bannerGo(${i})">
@@ -2868,13 +2868,24 @@
           <i>${esc(b.button || '詳しく見る')} ›</i>
         </div>
       </div>`;
-    }).join('')}</div>
-      ${bs.length > 1 ? `<div class="bn-dots">${bs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</div>`;
+    }); return (bs.length > 1 ? [items[bs.length - 1], ...items, items[0]] : items).join(''); })()}</div>
+      ${bs.length > 1 ? `<div class="bn-dots">${bs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div><img alt="" width="1" height="1" style="position:absolute;opacity:0" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onload="bannerInit()">` : ''}</div>`;
   }
+  // 横にぐるぐる回る：前後に1枚ずつ複製を置き、端に着いたら本物の位置へ瞬間移動する
+  function bnCenter(t, i) { const el = t.children[i]; return el.getBoundingClientRect().left - t.getBoundingClientRect().left + t.scrollLeft - (t.clientWidth - el.offsetWidth) / 2; }
+  function bnIndex(t) { const w = t.children[0].offsetWidth + 10; return Math.round((t.scrollLeft - bnCenter(t, 0)) / w); }
+  function bnJump(t, i) { t.style.scrollSnapType = 'none'; t.scrollLeft = bnCenter(t, i); setTimeout(() => { t.style.scrollSnapType = ''; }, 50); }
+  function bannerInit() {
+    const t = document.getElementById('bnTrack'); if (!t || t.children.length < 3) return;
+    bnJump(t, 1); setTimeout(() => bnJump(t, 1), 80); bnLast = -1;
+  }
+  let bnFixT = 0;
   function bannerDots() {
-    const t = document.getElementById('bnTrack'); if (!t) return;
-    const i = Math.round(t.scrollLeft / (t.children[0].offsetWidth + 10));
-    document.querySelectorAll('.bn-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+    const t = document.getElementById('bnTrack'); if (!t || t.children.length < 3) return;
+    const n = t.children.length - 2, i = bnIndex(t);
+    document.querySelectorAll('.bn-dots i').forEach((d, k) => d.classList.toggle('on', k === ((i - 1) % n + n) % n));
+    clearTimeout(bnFixT);
+    bnFixT = setTimeout(() => { const j = bnIndex(t); if (j <= 0) bnJump(t, n); else if (j >= n + 1) bnJump(t, 1); }, 160);
   }
   // 5秒ごとに自動でめくる（指でさわっている間は止める）
   let bnHold = false;
@@ -2884,13 +2895,13 @@
   let bnLast = -1, bnSince = Date.now();
   setInterval(() => {
     const t = document.getElementById('bnTrack');
-    if (!t || bnHold || currentTab !== 'home' || !t.offsetParent) return;
-    const w = t.children[0].offsetWidth + 10, n = t.children.length, i = Math.round(t.scrollLeft / w);
+    if (!t || bnHold || currentTab !== 'home' || !t.offsetParent || t.children.length < 3) return;
+    const w = t.children[0].offsetWidth + 10, n = t.children.length - 2, i = bnIndex(t);
     if (i !== bnLast) { bnLast = i; bnSince = Date.now(); }
-    const b = bannerList()[i];
+    const b = bannerList()[((i - 1) % n + n) % n];
     if (Date.now() - bnSince < (b && b.long ? 30000 : 5000) - 500) return;
     bnSince = Date.now();
-    t.scrollTo({ left: ((i + 1) % n) * w, behavior: 'smooth' });
+    t.scrollTo({ left: bnCenter(t, i) + w, behavior: 'smooth' });
   }, 1000);
 
   // =========================================================
