@@ -2460,6 +2460,14 @@
     const email = document.getElementById('signupEmail').value;
     const password = document.getElementById('signupPassword').value;
     const name = document.getElementById('signupName').value;
+    // 手入力でも、用意した大学名と一字一句同じなら選んだことにする
+    const typedUniv = document.getElementById('univSearchInput').value.trim();
+    if (UNIVERSITIES.includes(typedUniv)) {
+      document.getElementById('signupUniv').value = typedUniv;
+      document.getElementById('signupUnivOther').style.display = typedUniv === 'その他' ? 'block' : 'none';
+    } else if (document.getElementById('signupUniv').value !== typedUniv) {
+      document.getElementById('signupUniv').value = '';
+    }
     const univSelect = document.getElementById('signupUniv').value;
     const univ = univSelect === 'その他'
       ? document.getElementById('signupUnivOther').value.trim()
@@ -2469,8 +2477,17 @@
     const errEl = document.getElementById('signupError');
     errEl.style.display = 'none';
 
-    if (!email || !password || !name || !univ || !year || !phone) {
-      errEl.textContent = 'すべての項目を入力してください';
+    const missing = [];
+    if (!name) missing.push('お名前');
+    if (!univ) missing.push('大学名');
+    if (!year) missing.push('卒業予定年度');
+    if (!phone) missing.push('電話番号');
+    if (!email) missing.push('メールアドレス');
+    if (!password) missing.push('パスワード');
+    if (missing.length) {
+      errEl.style.whiteSpace = 'pre-line';
+      errEl.textContent = '未入力の項目があります：' + missing.join('、')
+        + (!univSelect ? '\n大学名は、入力ではなく候補の一覧から選んでください' : '');
       errEl.style.display = 'block';
       return;
     }
