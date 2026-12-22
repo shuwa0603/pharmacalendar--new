@@ -846,7 +846,7 @@
 </style>
 </head>
 <body>
-<script>window.__verifyLanding = /type=(signup|invite|email_change)/.test(location.hash);</script>
+<script>window.__verifyLanding = /type=(signup|invite|email_change)/.test(location.hash); window.__recoveryLanding = /type=recovery/.test(location.hash);</script>
 
 <header>
   <div class="header-inner">
@@ -4059,6 +4059,7 @@ window.showCompanyDetail = (function (orig) {
     const q = new URLSearchParams(location.search);
     if (q.get('code') && q.get('state')) return;      // LINEから戻ってきた最中
     if (window.__verifyLanding) return;               // メール認証の完了画面
+    if (window.__recoveryLanding) return;             // パスワード再設定のリンクから開いたとき
     try { if (localStorage.getItem('pharma-user-session')) return; } catch (e) {}   // ログイン済みの端末
     try { if (sessionStorage.getItem('pc_gate_skip') === '1') return; } catch (e) {}
     buildChoice();
