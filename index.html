@@ -1174,6 +1174,7 @@
   <div class="modal" style="max-width:480px">
     <button class="modal-close" onclick="closeModal('detail')">×</button>
     <h2 id="detailTitle" style="padding-right:24px"></h2>
+    <style>#detailHero ~ #detailTitle{padding-right:0!important}</style>
     <p id="detailCompany" style="font-size:13px;color:var(--pine);font-weight:700;margin-bottom:4px;margin-top:6px"></p>
     <p id="detailMeta" style="font-size:12px;color:var(--ink-soft);margin-bottom:16px"></p>
     <div id="detailDesc"></div>
@@ -3024,7 +3025,10 @@
     const d = new Date(e.date), cat = e.category || 'pharmacy';
     const tm = (d.getHours() || d.getMinutes()) ? ` ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}〜` : '';
     const dlDate = e.deadline ? new Date(e.deadline) : null;
-    const r = relDay(dlDate && dlDate >= new Date() ? dlDate : d);
+    const _tgt = dlDate && dlDate >= new Date() ? dlDate : d;
+    const _t00 = new Date(); _t00.setHours(0, 0, 0, 0); const _x00 = new Date(_tgt); _x00.setHours(0, 0, 0, 0);
+    const _nd = Math.round((_x00 - _t00) / 86400000);
+    const r = _nd === 0 ? '本日まで' : (_nd >= 1 ? `あと${_nd}日` : '');
     const pill = r ? (dlDate && dlDate >= new Date() ? `<span class="dl">締切 ${r}</span>` : `<span class="dl calm">開催 ${r}</span>`) : '';
     return `<div class="card" onclick="openDetailModal('${e.id}')">
       ${photoHTML(e.company, cat) || (hasLogo(e.company) ? `<div class="lg">${logoHTML(e.company, cat)}</div>` : phArt(e.company))}
