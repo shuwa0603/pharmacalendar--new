@@ -3160,7 +3160,7 @@
       <div class="hv-search" onclick="showTab('search')">${icon('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}会社名・キーワードで説明会をさがす</div>
       ${bannerHTML()}
       ${section('締切が近い説明会', '1週間以内に締切', soonDl.slice(0, 10), "openSub('list','deadline')")}
-      ${section('今月の説明会', '30日以内', thisWeek.slice(0, 10), "openSub('list','week')")}
+      ${section('今月・来月の説明会', '30日以内', thisWeek.slice(0, 10), "openSub('list','week')")}
       ${section('新着の説明会', '', newest, '')}
       ${section('オンラインで参加できる', '家から参加OK', online, "openSub('list','online')")}
       ${guideRow()}
@@ -3254,7 +3254,7 @@
         venue: ['会場で会える説明会', up.filter(e => e.format !== 'online')],
         drug: ['ドラッグストアの説明会', up.filter(e => e.category === 'drug')],
         pharmacy: ['調剤薬局の説明会', up.filter(e => (e.category || 'pharmacy') === 'pharmacy')],
-        week: ['今月の説明会', upH.filter(e => new Date(e.date) <= new Date(Date.now() + 30 * 864e5))],
+        week: ['今月・来月の説明会', upH.filter(e => new Date(e.date) <= new Date(Date.now() + 30 * 864e5))],
         deadline: ['締切が近い説明会', upH.filter(e => e.deadline && new Date(e.deadline) >= new Date() && new Date(e.deadline) <= wk)]
       }[arg];
       html = listPage(m[0], m[1], '該当する説明会はありません。');
