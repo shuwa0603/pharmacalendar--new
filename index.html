@@ -2379,6 +2379,7 @@
       const stored = getUserSession();
       if (stored) { stored.user = currentUser; saveUserSession(stored); }
       updateNavForUser(currentUser);
+      try { if (currentTab === 'sub') openSub('profile'); else if (currentTab === 'my') renderMyTab(); } catch (_) {}
       closeModal('editProfile');
       if (emailChanged) {
         alert('新しいメールアドレス宛に確認メールを送信しました。メール内のリンクから確認が完了すると、次回から新しいアドレスでログインできます。');
