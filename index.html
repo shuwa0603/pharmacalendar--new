@@ -3629,6 +3629,14 @@ function coBack() {
   else { showCompanyList(); const y = window.__coScroll || 0; if (y) { requestAnimationFrame(() => window.scrollTo(0, y)); setTimeout(() => window.scrollTo(0, y), 80); } }
 }
 // ホームページをアプリの中で開く（上の「戻る」でファーマカレンダーに戻れる）
+// 埋め込みを禁止しているサイト：iPhoneではSafariで開く（アプリに戻れるように）。それ以外は通常の移動
+function openExt(url) {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios) return true;
+  location.href = 'x-safari-' + url;
+  setTimeout(function () { if (!document.hidden) location.href = url; }, 1500);
+  return false;
+}
 function openSite(url) {
   const w = document.createElement('div');
   w.id = 'siteViewer';
@@ -3677,7 +3685,7 @@ window.showCompanyDetail = (function (orig) {
     const html = '<div class="cprof"><h4>特徴</h4><ul>' + p.features.map((x, i) => '<li>' + esc(x) + (p.notes && p.notes[i] ? '<span class="fnote">' + esc(p.notes[i]) + '</span>' : '') + '</li>').join('') + '</ul>'
       + '<h4>会社情報</h4><dl>' + row('会社名', p.name || decodeURIComponent(encoded)) + row('業種', p.category) + row('本社', p.address) + row('創業', p.founded) + (p.established ? row('設立', p.established) : '')
       + row('従業員数', p.staff) + row('薬剤師数', p.pharmacists) + row('出店エリア', p.area) + '</dl>'
-      + (/^https?:\/\//.test(p.hp) ? '<a class="hp" href="' + esc(p.hp) + '" rel="noopener"' + (p.embed ? ' onclick="return openSite(this.href)"' : '') + '>ホームページを見る →</a>' : '') + '</div>';
+      + (/^https?:\/\//.test(p.hp) ? '<a class="hp" href="' + esc(p.hp) + '" rel="noopener"' + (p.embed ? ' onclick="return openSite(this.href)"' : ' onclick="return openExt(this.href)"') + '>ホームページを見る →</a>' : '') + '</div>';
     const el = document.getElementById('companyDetailView');
     const anchor = el.querySelector('.cd-detail') || el.querySelector('.cd-name');
     if (anchor) anchor.insertAdjacentHTML('afterend', html);
