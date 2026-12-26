@@ -3629,12 +3629,26 @@ function coBack() {
   else { showCompanyList(); const y = window.__coScroll || 0; if (y) { requestAnimationFrame(() => window.scrollTo(0, y)); setTimeout(() => window.scrollTo(0, y), 80); } }
 }
 // ホームページをアプリの中で開く（上の「戻る」でファーマカレンダーに戻れる）
-// 埋め込みを禁止しているサイト：iPhoneではSafariで開く（アプリに戻れるように）。それ以外は通常の移動
+// 埋め込みを禁止しているサイト：アプリ内では表示できないため、リンクのコピーを案内する
 function openExt(url) {
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!ios) return true;
-  location.href = 'x-safari-' + url;
-  setTimeout(function () { if (!document.hidden) location.href = url; }, 1500);
+  const old = document.getElementById('extBox'); if (old) old.remove();
+  const w = document.createElement('div');
+  w.id = 'extBox';
+  w.style.cssText = 'position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px';
+  w.innerHTML = '<div style="background:#fff;border-radius:16px;padding:22px 20px;max-width:360px;width:100%;text-align:center">'
+    + '<div style="font-size:16px;font-weight:800;color:#1B2A24;margin-bottom:10px">ホームページはブラウザで開きます</div>'
+    + '<p style="font-size:13px;line-height:1.7;color:#5c6b64;margin:0 0 12px">このサイトは、アプリの中では表示できません。リンクをコピーして、SafariやChromeに貼りつけてご覧ください。</p>'
+    + '<div style="font-size:12px;word-break:break-all;background:#F3F5F3;border-radius:8px;padding:8px 10px;color:#1B2A24;margin-bottom:14px"></div>'
+    + '<button id="extCopy" style="width:100%;padding:12px;border:none;border-radius:10px;background:var(--g);color:#fff;font-size:15px;font-weight:700;margin-bottom:8px">リンクをコピーする</button>'
+    + '<button id="extClose" style="width:100%;padding:11px;border:none;background:none;color:#5c6b64;font-size:14px">閉じる</button></div>';
+  w.querySelector('div div:nth-child(3)').textContent = url;
+  document.body.appendChild(w);
+  w.querySelector('#extClose').onclick = function () { w.remove(); };
+  w.querySelector('#extCopy').onclick = function () {
+    const done = function () { const b = w.querySelector('#extCopy'); b.textContent = 'コピーしました'; };
+    const fb = function () { try { const t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, 9999); document.execCommand('copy'); t.remove(); done(); } catch (e) { alert(url); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fb); else fb();
+  };
   return false;
 }
 function openSite(url) {
